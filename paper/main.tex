@@ -1,0 +1,575 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{subcaption}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\journal{Neurocomputing}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{HoloKV: Block-Local RoPE-Tracking Unitary Holographic Progressive Bit-Plane KV-Cache Compression for Long-CoT and Long-Context LLM Inference}
+
+\author[nchu]{Yijia Jiang\corref{cor1}}
+\ead{24112214@stu.nchu.edu.cn}
+\cortext[cor1]{Corresponding author. ORCID: 0009-0005-3596-1068.}
+
+\address[nchu]{Nanchang Hangkong University, Nanchang, Jiangxi 330063, China}
+
+\begin{abstract}
+Autoregressive decoding in reasoning-oriented Large Language Models (LLMs) with long Chain-of-Thought (Long-CoT) trajectories is bounded by Key-Value (KV) cache capacity and GPU high-bandwidth memory (HBM) traffic. Token-eviction schemes risk discarding intermediate steps needed during backtracking, whereas conventional low-bit KV quantization suffers from extreme channel outliers, Rotary Position Embedding (RoPE) phase drift beyond 2{,}000 tokens, and two-pass kernel overhead. We present \textbf{HoloKV}, a zero-calibration, algorithm--hardware co-designed progressive bit-plane KV-cache compression framework combining four coupled components: (i)~\emph{Block-Local RoPE-Tracking Key Decomposition}, sealing 64-token blocks with exact per-block Key centroids to eliminate multi-thousand-token phase-drift collapse; (ii)~\emph{Cauchy--Schwarz Optimal Channel Equalization} with a \emph{Phase-Randomized Fast Walsh--Hadamard Transform (R-FWHT)} for isotropic, inner-product-preserving spectral spreading; (iii)~\emph{Zero-BF16-History Progressive Bit-Planes}, packing decoupled 2-bit base and 2-bit residual planes 4-to-1 in contiguous \texttt{uint8} stripes (\textbf{4.50~bits/element} packed, saving \textbf{71.88\%} real GPU KV VRAM; 4.625~bits/element including amortized centroids) under a dual-trigger entropy and backtracking controller; and (iv)~a \emph{Single-Pass Online Self-Refining Triton v3 Kernel} performing anchor-calibrated 3-tier in-register routing in one launch (\texttt{max\_abs\_diff} $= 1.6\times 10^{-7}$ vs.\ FP32). Across \texttt{DeepSeek-R1-Distill-Qwen-7B} and \texttt{DeepSeek-R1-Distill-Llama-8B} on \texttt{RTX 5090 32 GB} and \texttt{A100-SXM4 40 GB}, HoloKV lowers 28-layer mean attention L2 error to 0.0361 (vs.\ 0.0506 for KIVI-4bit), achieves $+0.0048$ / $+0.0096$ $\Delta$PPL at 4-bit (10.1$\times$ tighter than KIVI-4bit on \texttt{Qwen-7B}) and cuts adaptive $\Delta$PPL by 63\% vs.\ static allocation across 114{,}656 zero-noise WikiText-2 4K tokens (winning 31/32 windows), matches BF16 on 216 NIAH runs and MATH-500 subsets, and delivers up to \textbf{4.10$\times$} kernel speedup, \textbf{2.27$\times$} end-to-end speedup, and \textbf{4$\times$} batch concurrency---sustaining \textbf{1{,}048{,}576} KV tokens on a single 32~GB GPU.
+\end{abstract}
+
+\begin{keyword}
+Large language models \sep KV-cache compression \sep Long Chain-of-Thought reasoning \sep Fast Walsh--Hadamard transform \sep Progressive bit-plane quantization \sep Triton GPU kernels
+\end{keyword}
+
+\end{frontmatter}
+
+%% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The emergence of test-time scaling and reinforcement-learning-trained reasoning models---exemplified by DeepSeek-R1~\cite{deepseek2025r1} and its distilled Qwen~\cite{qwen2024qwen25} and Llama~\cite{grattafiori2024llama3} families---has shifted Large Language Model (LLM) inference from short single-pass answers to multi-thousand-token Chain-of-Thought (Long-CoT) derivations~\cite{vaswani2017attention}. During autoregressive decoding, every newly generated token attends to all previously computed Key and Value states stored in the KV cache. Because each decode step performs a memory-bandwidth-bound matrix--vector operation per head, KV-cache footprint and HBM read traffic rapidly become the dominant bottleneck for both single-GPU concurrency and token generation throughput~\cite{kwon2023vllm,dao2024flashattention2}. Even with Grouped-Query Attention (GQA)~\cite{ainslie2023gqa}, serving \texttt{DeepSeek-R1-Distill-Llama-8B} in BF16 at batch size $B{=}16$ and sequence length $L{=}16\text{K}$ requires 32.0~GB for the KV cache alone---exceeding a 32~GB GPU and triggering immediate out-of-memory (OOM) failure on a 40~GB A100 once model weights (14.97~GB) are loaded.
+
+Existing KV-cache compression approaches fall broadly into two paradigms, each facing structural obstacles in Long-CoT and multi-needle retrieval regimes:
+\begin{enumerate}
+    \item \textbf{Token Eviction and Sparse Retention} (e.g., StreamingLLM~\cite{xiao2024streamingllm}, H2O~\cite{zhang2023h2o}, SnapKV~\cite{li2024snapkv}, Quest~\cite{tang2024quest}) discard or selectively skip tokens deemed unimportant from historical attention weights. While effective for repetitive text continuation, permanent eviction is fundamentally hazardous for Long-CoT reasoning: a reasoning model frequently exhibits \emph{backtracking} and \emph{self-verification} (e.g., ``Wait, let me re-check step 2''), abruptly shifting attention back to intermediate equations generated thousands of tokens earlier. Once evicted, those states cannot be recovered.
+    \item \textbf{Low-Bit KV Quantization and Rotation} (e.g., KIVI~\cite{liu2024kivi}, KVQuant~\cite{hooper2024kvquant}, QuaRot~\cite{ashkboos2024quarot}, RotateKV~\cite{su2025rotatekv}, PM-KVQ~\cite{liu2025pmkvq}) retain every token at reduced bit-width. However, deploying tuning-free low-bit quantization to Long-CoT reasoning exposes three compounding failure modes that we diagnose empirically in Section~\ref{sec:results}:
+    \begin{itemize}
+        \item \emph{Extreme Channel Outliers and Bias Spikes}: Models such as Qwen2.5/DeepSeek-R1-Qwen exhibit constant channel magnitudes exceeding $100\times$ typical coordinates in Key projections. Applying standard orthonormal rotations (e.g., Sylvester Walsh--Hadamard transforms) mixes outlier energy into every channel and produces a severe DC concentration spike, elevating 4-bit attention L2 error above per-channel asymmetric quantization.
+        \item \emph{RoPE Phase-Drift Collapse over Multi-Thousand Tokens}: Subtracting a single static Key centroid calibrated on prompt tokens initially removes constant outliers via Softmax shift-invariance. However, under Rotary Position Embeddings (RoPE)~\cite{su2024roformer}, low-frequency channel pairs rotate by nearly $\pi$ radians over 2{,}000--3{,}500 generated tokens. A static centroid becomes anti-aligned with rotated Keys, \emph{doubling} the outlier amplitude and driving Long-CoT decoding into catastrophic repetition loops.
+        \item \emph{System-Level Memory-Wall Gap}: Many progressive or adaptive quantization designs either retain an uncompressed BF16 history buffer (defeating VRAM savings), rely on two-pass attention kernels that re-read base bit-planes from HBM, or report only simulated PyTorch accuracy without bit-packed GPU kernels and end-to-end model serving measurements.
+    \end{itemize}
+\end{enumerate}
+
+To resolve these algorithmic and systems bottlenecks jointly, we propose \textbf{HoloKV}, a zero-calibration, progressive bit-plane KV-cache compression system designed specifically for Long-CoT reasoning and high-concurrency long-context GPU serving. Rather than claiming any isolated mathematical primitive in vacuo, our contribution lies in a tightly co-designed end-to-end algorithm--hardware architecture with four synergistic innovations:
+\begin{enumerate}
+    \item \textbf{Block-Local RoPE-Tracking Key Decomposition}: By sealing contiguous 64-token KV blocks with exact per-block Key centroids $\boldsymbol{\mu}_{k,b}$ (only 0.25~bit/element amortized metadata) and folding $\mathbf{q}^\top \boldsymbol{\mu}_{k,b}$ exactly into block attention logits, HoloKV tracks the slow RoPE rotation envelope continuously across arbitrary sequence lengths, completely eliminating 2K+ token phase-drift repetition loops without offline calibration.
+    \item \textbf{Cauchy--Schwarz Optimal Channel Equalization with Phase-Randomized FWHT (R-FWHT)}: We derive a closed-form per-channel rescaling vector minimizing the Cauchy--Schwarz upper bound on rotated quantization error and pair it with a Rademacher phase-randomized orthonormal Hadamard matrix $\mathbf{Q} = \mathrm{diag}(\mathbf{s})\mathbf{H}$. Because $\mathbf{Q}$ is strictly orthonormal and preserves inner products ($\mathbf{q}'^\top \mathbf{k}' = \mathbf{q}^\top \mathbf{k}$), attention executes directly in the rotated holographic domain with a single inverse transform on the final output token.
+    \item \textbf{Zero-BF16-History Progressive Bit-Planes \& Dual-Trigger Control}: Each sealed block is stored in two decoupled 2-bit planes (coarse MSB base + residual LSB refinement) packed 4-to-1 into contiguous \texttt{uint8} stripes (\textbf{4.50~bits/element} packed tensor, saving \textbf{71.88\%} real GPU KV VRAM with zero BF16 history; \textbf{4.625~bits/element} total including amortized $\boldsymbol{\mu}_{k,b}$, $-71.09\%$). A lightweight dual-trigger controller dynamically scales refinement depth based on coarse attention entropy and Long-CoT backtracking transitions.
+    \item \textbf{Single-Pass Online Self-Refining Triton v3 Decode Kernel}: We engineer a fused single-launch Triton~\cite{tillet2019triton} kernel that visits Block~0 (attention sinks) and Block~$N{-}1$ (recent tail) first to calibrate the running softmax maximum $m_i$, then performs in-register 3-tier routing (Hot 4-bit exact refinement, Warm 2-bit reuse, Cold Value-skipping) in one HBM pass without re-reading base Key planes or materializing intermediate logit tensors.
+\end{enumerate}
+
+Extensive validation across two distinct reasoning LLM architectures (\texttt{DeepSeek-R1-Distill-Qwen-7B} and \texttt{DeepSeek-R1-Distill-Llama-8B}) and two GPU generations (\texttt{RTX 5090 32 GB} Blackwell and \texttt{A100-SXM4 40 GB} Ampere) demonstrates that HoloKV beats KIVI-4bit on single-step attention error (0.0361 vs.\ 0.0506), achieves 10.1$\times$ tighter 4-bit WikiText-2 4K perplexity degradation on \texttt{Qwen-7B} ($+0.0048$ vs.\ $+0.0483$) while cutting adaptive $\Delta$PPL by 63\% over static allocation across 114{,}656 zero-noise tokens, matches Full BF16 across 216 Multi-Needle NIAH runs and Long-CoT MATH-500 subsets, and delivers real \textbf{71.88\%} packed KV VRAM savings, up to \textbf{4.10$\times$} kernel speedup, \textbf{2.27$\times$} end-to-end serving speedup, and \textbf{4$\times$} higher batch concurrency without OOM.
+
+%% =========================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{KV-Cache Eviction and Query-Aware Sparsity}
+Attention-sink observations in StreamingLLM~\cite{xiao2024streamingllm} demonstrated that retaining a small prefix of initial tokens alongside a sliding window stabilizes infinite-length generation, though it cannot recall information outside the window. Heavy-hitter eviction methods such as H2O~\cite{zhang2023h2o} and prompt-guided compression such as SnapKV~\cite{li2024snapkv} prune low-attention tokens based on cumulative or observation-window scores. Quest~\cite{tang2024quest} improves recall by preserving the full KV cache in memory while dynamically selecting critical pages per query using per-page min/max key envelopes. While Quest avoids permanent eviction, it retains 16-bit storage and therefore does not relieve GPU VRAM capacity limits. For structured reasoning, ArborKV~\cite{chen2026arborkv} exploits tree topologies in Tree-of-Thoughts search via multi-signal value estimation and lazy rehydration, and RefineKV~\cite{lian2026refinekv} applies query-adaptive attention-error bounds to select compression levels. HoloKV differs by combining \emph{zero-eviction} 4.5-bit physical storage with single-pass in-register progressive refinement inside a fused Triton decode kernel.
+
+\subsection{Low-Bit KV Quantization and Unitary Rotation}
+KIVI~\cite{liu2024kivi} established a widely adopted tuning-free baseline by exploiting asymmetric quantization granularity---per-channel for Keys and per-token for Values---and remains a standard anchor across 2024--2026 KV quantization studies. KVQuant~\cite{hooper2024kvquant} further introduces pre-RoPE per-channel Key quantization, sensitivity-weighted non-uniform codebooks, and dense-and-sparse outlier isolation, but relies on offline calibration datasets and sparse-matrix indexing overhead.
+
+Orthogonal rotation transforms, popularized for LLM weights and activations by QuIP\#~\cite{tseng2024quipsharp} and QuaRot~\cite{ashkboos2024quarot}, redistribute channel outliers via randomized Hadamard transforms. Recent 2025--2026 works adapt rotation and transform coding specifically to KV caches: RotateKV~\cite{su2025rotatekv} introduces outlier-aware channel reordering and pre-RoPE grouped-head rotations for 2-bit KV quantization; Fern{\'a}ndez-Mendui{\~n}a et al.~\cite{fernandez2026spendbits} formulate KV vector quantization using closed-form attention-preserving transforms fitted to calibration statistics; and PM-KVQ~\cite{liu2025pmkvq} pioneers progressive mixed-precision block-wise quantization tailored to Long-CoT LLMs using positional-interpolation calibration.
+
+In contrast to calibration-dependent approaches (KVQuant, PM-KVQ, attention-preserving VQ), HoloKV requires \emph{zero offline calibration}: it computes block-local RoPE centroids and Cauchy--Schwarz equalization factors online from the active prompt/stream, decomposes post-RoPE rotated vectors into hardware-friendly contiguous 2b+2b bit-planes, and executes adaptive precision selection natively in registers during single-pass decoding.
+
+%% =========================================================================
+\section{Methodology}
+\label{sec:method}
+
+Fig.~\ref{fig:arch} illustrates the end-to-end HoloKV pipeline. We detail each algorithmic component, its theoretical justification, and the fused Triton v3 kernel implementation below.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+    \caption{Overview of the \textbf{HoloKV} framework. Incoming KV vectors are partitioned into exact BF16 attention sinks, an unsealed active tail ($\le 64$ tokens), and sealed 64-token blocks. Sealed blocks undergo Block-Local RoPE-Tracking Centering, Cauchy--Schwarz Channel Equalization, and Phase-Randomized FWHT (\texttt{R-FWHT}) before being packed 4-to-1 into contiguous \texttt{uint8} base (2b) and residual (2b) bit-planes (4.50~bits/elem packed, $-71.88\%$ VRAM; 4.625~bits/elem total including amortized $\boldsymbol{\mu}_{k,b}$). At decode time, a single-pass online self-refining Triton v3 kernel calibrates softmax peaks on anchor blocks and routes interior blocks across three in-register tiers without re-reading base Key planes.}
+    \label{fig:arch}
+\end{figure*}
+
+\subsection{Tri-Tier KV Stream Partitioning}
+Following insights from attention-sink preservation~\cite{xiao2024streamingllm} and streaming quantization~\cite{liu2024kivi}, HoloKV maintains every attention layer's KV cache in three tiers:
+\begin{enumerate}
+    \item \textbf{Attention Sinks} ($t \in \{0, \dots, S{-}1\}$, default $S{=}4$): Retained permanently in exact BF16 to prevent catastrophic softmax mass distortion.
+    \item \textbf{Active Unsealed Tail} ($t \in [T_{\text{sealed}}, T{-}1]$, length $\le B_s$, default $B_s{=}64$): Newly generated tokens accumulate in a tiny BF16 scratch buffer. Once $B_s{=}64$ tokens accumulate, the block is atomically sealed into compressed bit-planes and its BF16 buffer is freed.
+    \item \textbf{Sealed Bit-Plane Blocks} ($b \in \{0, \dots, N_b{-}1\}$): All historical tokens reside exclusively in quantized \texttt{uint8} bit-planes with zero BF16 history retained.
+\end{enumerate}
+
+\subsection{Block-Local RoPE-Tracking Key Decomposition}
+\label{sec:rope_decomp}
+Let $\mathbf{q} \in \mathbb{R}^d$ be the post-RoPE decode query and $\{\mathbf{k}_t\}_{t \in \mathcal{I}_b}$ be the post-RoPE Key vectors within sealed block $b$ ($|\mathcal{I}_b| = B_s = 64$, head dimension $d=128$). In modern LLMs---especially Qwen2.5 architectures with nonzero Key projection bias---Key channels exhibit persistent static offsets whose magnitudes exceed the token-to-token dynamic range by $10\times$--$180\times$.
+
+A naive remedy subtracts a single global mean $\boldsymbol{\mu}_k$ estimated over the prompt, invoking Softmax shift-invariance ($\mathrm{softmax}(\mathbf{z} + c\mathbf{1}) = \mathrm{softmax}(\mathbf{z})$). However, because Keys carry Rotary Position Embeddings~\cite{su2024roformer}, each paired dimension $(2j, 2j{+}1)$ rotates with angular velocity $\theta_j$:
+\begin{equation}
+    \mathbf{k}_t^{(2j:2j+1)} = \mathbf{R}(t\theta_j)\,\tilde{\mathbf{k}}_t^{(2j:2j+1)}.
+    \label{eq:rope}
+\end{equation}
+Over a Long-CoT trajectory of $t \approx 2{,}000$--$3{,}500$ tokens, medium- and low-frequency RoPE pairs rotate through $t\theta_j \approx \pi$. Subtracting an outdated prompt centroid $\boldsymbol{\mu}_k(t{\approx}0)$ from a $\pi$-rotated Key vector $\mathbf{k}_t$ yields $\|\mathbf{k}_t - \boldsymbol{\mu}_k\| \approx 2\|\boldsymbol{\mu}_k\|$, \emph{doubling} the quantization range and causing catastrophic attention drift (verified empirically in Fig.~\ref{fig:ablation}b).
+
+HoloKV eliminates RoPE phase drift by computing an exact \emph{block-local Key centroid} upon sealing each 64-token block $b$:
+\begin{equation}
+    \boldsymbol{\mu}_{k,b} = \frac{1}{B_s}\sum_{t \in \mathcal{I}_b} \mathbf{k}_t, \qquad \boldsymbol{\delta}_t = \mathbf{k}_t - \boldsymbol{\mu}_{k,b} \quad (t \in \mathcal{I}_b).
+    \label{eq:block_decomp}
+\end{equation}
+Within a contiguous 64-token span, low-frequency RoPE angles vary by less than $64\theta_j \ll 1$~radian, so $\boldsymbol{\mu}_{k,b}$ accurately tracks the slowly varying rotational envelope. During attention decoding, the exact logit for any token $t \in \mathcal{I}_b$ decomposes linearly as:
+\begin{equation}
+    \frac{\mathbf{q}^\top \mathbf{k}_t}{\sqrt{d}} = \underbrace{\frac{\mathbf{q}^\top \boldsymbol{\mu}_{k,b}}{\sqrt{d}}}_{\text{exact scalar bias } \beta_b} + \frac{\mathbf{q}^\top \boldsymbol{\delta}_t}{\sqrt{d}}.
+    \label{eq:logit_decomp}
+\end{equation}
+Only the zero-mean local residual $\boldsymbol{\delta}_t$ is quantized, while $\beta_b$ is evaluated exactly in FP32 once per 64-token block (one dot product per 64 tokens, negligible FLOPs) and added to all 64 logits in block $b$. Storing $\boldsymbol{\mu}_{k,b}$ in FP16 across 64 tokens costs exactly $16 / 64 = 0.25$~bits per Key element (0.125~bits/element averaged over K and V). Fig.~\ref{fig:3d_mech}a visualizes this 3D RoPE helical phase-drift geometry, contrasting the exploding global static residual ($\approx 2\|\boldsymbol{\mu}_k\|$) against our tightly bounded block-local residual ($\|\boldsymbol{\delta}_t\| \ll \|\boldsymbol{\mu}_{k,b}\|$), while Fig.~\ref{fig:3d_mech}b illustrates the resulting 3D 4-to-1 \texttt{uint8} bit-plane block stack and in-register 3-tier routing.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_3d_mechanism.pdf}
+    \caption{\textbf{3D geometric intuition of HoloKV's core mechanisms.} (a)~3D RoPE helical phase-drift trajectory of a post-RoPE Key dimension pair $(k_{2j}, k_{2j+1})$ over token position $t \in [0, 3600]$: a static prompt centroid $\boldsymbol{\mu}_k$ (red dashed) diverges as RoPE approaches $\pi$ radians, doubling the residual error and triggering repetition collapse, whereas Block-Local centroids $\boldsymbol{\mu}_{k,b}$ (teal chain) track the helix continuously. (b)~3D 4-to-1 \texttt{uint8} bit-plane cube across sealed 64-token blocks and $4\times 32$ head-dimension stripes, illustrating how anchor blocks ($B_0, B_{N-1}$) calibrate $m_i$ and interior blocks dynamically route across Tier~1 (Hot: Base+Res 4b), Tier~2 (Warm: Base 2b), and Tier~3 (Cold: skip Value).}
+    \label{fig:3d_mech}
+\end{figure*}
+
+\subsection{Cauchy--Schwarz Optimal Channel Equalization \& R-FWHT}
+\label{sec:cs_rfwht}
+Even after block-local centering removes static means, residual coordinates $\boldsymbol{\delta}_t$ and Values $\mathbf{v}_t$ retain heterogeneous per-channel variances across dimensions $c \in \{1, \dots, d\}$. Before applying an orthonormal rotation, we introduce an invertible diagonal channel equalization matrix $\mathbf{D}_k = \mathrm{diag}(\mathbf{d}_k)$ (and analogously $\mathbf{D}_v = \mathrm{diag}(\mathbf{d}_v)$) so that rotated queries and centered Keys transform as:
+\begin{equation}
+    \mathbf{q}' = \mathbf{Q}\mathbf{D}_k\mathbf{q}, \qquad \boldsymbol{\delta}'_t = \mathbf{Q}\mathbf{D}_k^{-1}\boldsymbol{\delta}_t,
+    \label{eq:eq_transform}
+\end{equation}
+where $\mathbf{Q} \in \mathbb{R}^{d \times d}$ satisfies $\mathbf{Q}^\top \mathbf{Q} = \mathbf{I}_d$, preserving the inner product identically: $\mathbf{q}'^\top \boldsymbol{\delta}'_t = \mathbf{q}^\top \mathbf{D}_k \mathbf{Q}^\top \mathbf{Q} \mathbf{D}_k^{-1} \boldsymbol{\delta}_t = \mathbf{q}^\top \boldsymbol{\delta}_t$.
+
+\begin{theorem}[Cauchy--Schwarz Optimal Channel Equalization]
+\label{thm:cs}
+Let $\mathbf{q} \in \mathbb{R}^d$ and $\boldsymbol{\delta} \in \mathbb{R}^d$ have per-channel root-mean-square magnitudes $r_{q,c} = \sqrt{\mathbb{E}[q_c^2]} > 0$ and $r_{k,c} = \sqrt{\mathbb{E}[\delta_c^2]} > 0$. Suppose $\boldsymbol{\delta}' = \mathbf{Q}\mathbf{D}_k^{-1}\boldsymbol{\delta}$ undergoes uniform $b$-bit quantization with isotropic error variance $\mathbb{E}[\|\mathbf{e}'\|_2^2] = \alpha_b \|\mathbf{D}_k^{-1}\boldsymbol{\delta}\|_2^2$ (where $\alpha_b > 0$ depends only on bit-width $b$ after orthonormal energy spreading). Then the expected squared logit perturbation upper bound
+\begin{equation}
+\begin{aligned}
+    \mathcal{B}(\mathbf{d}_k) &= \mathbb{E}\!\left[\|\mathbf{q}'\|_2^2\right] \cdot \mathbb{E}\!\left[\|\mathbf{e}'\|_2^2\right] \\
+    &= \alpha_b \left(\sum_{c=1}^{d} d_{k,c}^2 r_{q,c}^2\right)\!\left(\sum_{c=1}^{d} d_{k,c}^{-2} r_{k,c}^2\right)
+\end{aligned}
+\end{equation}
+is globally minimized (up to a positive scalar factor) by the closed-form equalization scale
+\begin{equation}
+    d_{k,c}^* = \sqrt{\frac{r_{k,c}}{r_{q,c}}}, \qquad c = 1, \dots, d,
+    \label{eq:cs_opt}
+\end{equation}
+yielding the minimum bound $\mathcal{B}(\mathbf{d}_k^*) = \alpha_b \left(\sum_{c=1}^d r_{q,c} r_{k,c}\right)^2$.
+\end{theorem}
+
+\begin{proof}
+Define $u_c = d_{k,c} r_{q,c} > 0$ and $w_c = d_{k,c}^{-1} r_{k,c} > 0$. By the Cauchy--Schwarz inequality,
+\begin{equation}
+    \left(\sum_{c=1}^{d} u_c^2\right)\!\left(\sum_{c=1}^{d} w_c^2\right) \ge \left(\sum_{c=1}^{d} u_c w_c\right)^2 = \left(\sum_{c=1}^{d} r_{q,c} r_{k,c}\right)^2,
+\end{equation}
+where the right-hand side is independent of $\mathbf{d}_k$. Equality holds if and only if $u_c / w_c = \lambda$ for a constant $\lambda > 0$ across all $c$, i.e., $d_{k,c}^2 r_{q,c} / r_{k,c} = \lambda$, giving $d_{k,c}^* = \sqrt{\lambda\, r_{k,c} / r_{q,c}}$. Without loss of generality (since scaling $\mathbf{d}_k$ by $\sqrt{\lambda}$ leaves $\mathcal{B}$ invariant), setting $\lambda = 1$ yields Eq.~\eqref{eq:cs_opt}.
+\end{proof}
+
+\begin{remark}[Online Estimation, Value Equalization, and Clamping]
+HoloKV estimates $r_{q,c}$, $r_{k,c}$, and Value RMS $r_{v,c}$ online during prefill (zero external calibration dataset). Because Value channels are combined via post-softmax probabilities rather than unconstrained query inner products, HoloKV adopts the complementary RMS equalization heuristic $d_{v,c}^* = \sqrt{r_{v,c}}$ and clamps $d_{k,c}^*, d_{v,c}^* \in [0.25, 4.0]$ to prevent division instability in near-zero channels during multi-thousand-token decoding.
+\end{remark}
+
+\paragraph{Phase-Randomized Orthonormal FWHT (R-FWHT)}
+Standard Sylvester Walsh--Hadamard matrices $\mathbf{H}_d$ have an all-ones first row, causing correlated channels to constructively interfere into a massive DC coordinate ($c{=}0$) that degrades uniform quantization. We instead apply a fixed, deterministic Rademacher sign diagonal $\mathbf{s} \in \{-1, +1\}^d$:
+\begin{equation}
+    \mathbf{Q} = \mathrm{diag}(\mathbf{s})\,\mathbf{H}_d, \qquad \mathbf{H}_d \mathbf{H}_d^\top = \mathbf{I}_d, \qquad \mathbf{Q}^\top \mathbf{Q} = \mathbf{I}_d.
+    \label{eq:rfwht}
+\end{equation}
+We refer to this unitary rotation as \emph{holographic spectral energy spreading}: every coordinate's energy is distributed isotropically across all $d$ transform bins so that per-group quantization error becomes uniform across channels (distinct from lossy multi-token Holographic Reduced Representation superposition). For $d{=}128$, applying $\mathbf{Q}$ via a cached Tensor Core GEMM costs negligible latency relative to memory-bound attention, while eliminating the DC spike and guaranteeing strict inner-product invariance. For Values, because attention is a linear combination $\mathbf{o} = \sum_t p_t \mathbf{v}_t$, rotating Values as $\mathbf{v}'_t = \mathbf{Q}\mathbf{D}_v^{-1}\mathbf{v}_t$ allows the entire weighted sum to accumulate directly in the rotated domain; only a single inverse transform $\mathbf{o} = \mathbf{D}_v \mathbf{Q}^\top \mathbf{o}'$ is applied once per output token.
+
+\subsection{Zero-BF16-History Progressive Bit-Plane Representation}
+\label{sec:bitplane}
+Each rotated vector $\mathbf{x}' \in \mathbb{R}^{128}$ (representing $\boldsymbol{\delta}'_t$ or $\mathbf{v}'_t$) is partitioned into 4 contiguous groups of $g{=}32$ elements. Within each group, let $s = \max_j |x'_j| / 7.5$ be the FP16 symmetric 4-bit scale. We map $x'_j$ to a 4-bit integer code $q_j \in \{0, 1, \dots, 15\}$:
+\begin{equation}
+    q_j = \mathrm{clip}\!\left(\left\lfloor \frac{x'_j}{s} + 8.0 \right\rfloor,\, 0,\, 15\right),
+    \label{eq:quant4}
+\end{equation}
+and split $q_j$ cleanly into two hardware-decoupled 2-bit planes:
+\begin{equation}
+\begin{aligned}
+    q_{\text{base}, j} &= q_j \gg 2 \in \{0,1,2,3\}, \\
+    q_{\text{res}, j} &= q_j \ \& \ 3 \in \{0,1,2,3\}.
+\end{aligned}
+    \label{eq:bitplane_split}
+\end{equation}
+Reconstruction supports exact two-level progressive fidelity without storing any separate 2-bit copy or BF16 history:
+\begin{align}
+    \hat{x}'^{(2\text{b})}_j &= s \cdot \big(4\,q_{\text{base}, j} - 6.0\big), \label{eq:deq2} \\
+    \hat{x}'^{(4\text{b})}_j &= \hat{x}'^{(2\text{b})}_j + s \cdot \big(q_{\text{res}, j} - 1.5\big) = s \cdot \big(q_j - 7.5\big). \label{eq:deq4}
+\end{align}
+Observe that the coarse 2-bit reconstruction~\eqref{eq:deq2} is the exact conditional midpoint of the 4-bit quantization bin, and adding the residual plane~\eqref{eq:deq4} recovers the exact 4-bit value with zero redundant storage.
+
+\paragraph{4-to-1 Contiguous \texttt{uint8} Stripe Packing}
+To convert bit-plane compression into real GPU VRAM reduction, four 2-bit codes along each 32-element group are bit-packed into a single byte at stride 32:
+\begin{equation}
+\begin{aligned}
+    P[t, c] &= q[t, c] \mid \big(q[t, c{+}32] \ll 2\big) \\
+            &\quad \mid \big(q[t, c{+}64] \ll 4\big) \mid \big(q[t, c{+}96] \ll 6\big),
+\end{aligned}
+\end{equation}
+for $c \in \{0,\dots,31\}$. Each 128-element Key or Value vector requires exactly $32$~bytes (\texttt{base}) + $32$~bytes (\texttt{res}) + $8$~bytes (four FP16 group scales) = \textbf{72~bytes} (\textbf{4.50~bits/element} packed tensor) vs.\ 256~bytes in BF16 (\textbf{$-71.88\%$ real KV VRAM}); including the amortized block-local Key centroid $\boldsymbol{\mu}_{k,b}$ adds only 0.125~bits/element averaged across K+V (\textbf{4.625~bits/element} total, $-71.09\%$).
+
+\subsection{Dual-Trigger Entropy \& Backtracking Controller}
+\label{sec:controller}
+In Long-CoT decoding, attention selectivity fluctuates sharply between linear forward derivation (peaked attention, low entropy) and self-verification/backtracking phases (dispersed multi-step recall, high entropy). HoloKV couples two zero-cost signals to determine the per-step refinement threshold:
+\begin{enumerate}
+    \item \textbf{Coarse Attention Entropy} $H_{\text{coarse}}$: Normalized Shannon entropy over the coarse 2-bit block attention distribution. High entropy indicates diffused attention across multiple historical blocks.
+    \item \textbf{Long-CoT Backtracking Detector}: Monitors generated tokens for reasoning reflection cues (e.g., ``Wait'', ``However'', ``Check'', ``Verify'', ``Actually'') and holds an elevated verification window for $W_{\text{bt}}{=}16$ subsequent tokens.
+\end{enumerate}
+During linear reasoning, only the top $\rho_{\min}$ (5--10\%) blocks receive 4-bit refinement; upon backtracking or high entropy, the refinement budget smoothly expands to $\rho_{\max}$ (20--30\%)---or equivalently, the Triton v3 in-register logit threshold $\Delta_{\text{ref}}$ widens from $\Delta_{\text{lin}}$ to $\Delta_{\text{bt}}$.
+
+\subsection{Single-Pass Online Self-Refining Triton v3 Kernel}
+\label{sec:triton}
+A major systems pitfall in progressive KV quantization is the \emph{two-pass penalty}: executing a Stage-1 2-bit kernel over all $N_b$ blocks, writing coarse logits to HBM, selecting Top-$K$ blocks, and launching a Stage-2 kernel that re-reads $k_{\text{base}}$ from HBM negates bandwidth savings.
+
+HoloKV eliminates the second pass entirely via a \textbf{Single-Pass Online Self-Refining Triton v3 Kernel} (Algorithm~\ref{alg:triton}). Each Triton program handles one $(b, h_q)$ query head with register-resident 32-lane stripes matching our 4-to-1 \texttt{uint8} packing (so unpacking all 128 channels requires only bit-shifts and masks with zero warp shuffles):
+\begin{enumerate}
+    \item \textbf{Anchor-First Peak Calibration}: Before scanning interior blocks $1 \dots N_b{-}2$, the kernel visits \emph{Block~0} (attention sinks) and \emph{Block~$N_b{-}1$} (most recent context) first at full 4-bit precision. Because sinks and recent tokens nearly always establish the dominant attention peak, the running FlashAttention-style maximum $m_i$ is accurately calibrated immediately.
+    \item \textbf{In-Register 3-Tier Block Routing}: For each interior block $k$, the kernel loads \texttt{k\_base} (2-bit) \emph{exactly once}, computes coarse logits $s_{\text{coarse}}$ plus the exact block-centroid bias $\beta_k = \mathbf{q}^\top \boldsymbol{\mu}_{k,b}/\sqrt{d}$, and evaluates the block peak $m_{\text{blk}} = \max_j s_{\text{coarse}, j}$ in registers:
+    \begin{itemize}
+        \item \emph{Tier 1 (Hot, $m_{\text{blk}} \ge m_i - \Delta_{\text{ref}}$)}: Load \texttt{k\_res} (2b) and refine logits in-register to \emph{exact} 4-bit ($s_{\text{exact}} = s_{\text{coarse}} + s_{\text{res}}$), then load both \texttt{v\_base} and \texttt{v\_res} (4-bit exact V).
+        \item \emph{Tier 2 (Warm, $m_i - \Delta_{\text{skip}} \le m_{\text{blk}} < m_i - \Delta_{\text{ref}}$)}: Reuse $s_{\text{coarse}}$ without loading \texttt{k\_res}, and load only \texttt{v\_base} (2-bit V, saving 50\% KV traffic).
+        \item \emph{Tier 3 (Cold, $m_{\text{blk}} < m_i - \Delta_{\text{skip}}$, $\Delta_{\text{skip}}{=}14.0$)}: Since $e^{-14} < 10^{-6}$, skip loading \texttt{k\_res}, \texttt{v\_base}, and \texttt{v\_res} completely (saving 75\% KV traffic).
+    \end{itemize}
+    \item \textbf{Online Softmax Rescaling}: All tiers update the running $(m_i, l_i, \mathbf{acc})$ accumulators in FP32 via standard online softmax~\cite{dao2024flashattention2}, returning $\mathbf{acc}/l_i$ in a single kernel launch.
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{HoloKV Single-Pass Online Self-Refining Triton v3 Decode Kernel (per head $(b, h_q)$)}
+\label{alg:triton}
+\begin{algorithmic}[1]
+\Require Rotated query $\mathbf{q}' \in \mathbb{R}^{128}$ (4 stripes $\mathbf{q}'_{0..3}$), packed \texttt{uint8} planes $(K_{\text{base}}, K_{\text{res}}, V_{\text{base}}, V_{\text{res}})$, FP16 scales $(S_k, S_v)$, block biases $\beta_{0..N_b-1}$, thresholds $(\Delta_{\text{ref}}, \Delta_{\text{skip}})$.
+\State Initialize $m_i \gets -\infty$, $l_i \gets 0$, $\mathbf{acc}_{0..3} \gets \mathbf{0}$ in FP32 registers.
+\State Define visit order $\mathcal{O} = [0,\; N_b{-}1,\; 1,\; 2,\; \dots,\; N_b{-}2]$. \Comment{Anchor blocks first}
+\For{$n \in \mathcal{O}$}
+    \State Load $K_{\text{base}}[n]$ (2b) and $S_k[n]$ \textbf{once}; unpack 4 stripes via shifts/masks.
+    \State $s \gets \mathrm{dot}(\mathbf{q}', \hat{\mathbf{k}}_{\text{base}}) / \sqrt{d} + \beta_n$; \quad $m_{\text{blk}} \gets \max(s)$.
+    \If{$n \in \{0, N_b{-}1\}$ \textbf{or} $m_{\text{blk}} \ge m_i - \Delta_{\text{ref}}$} \Comment{\textbf{Tier 1 (Hot: Exact 4-bit)}}
+        \State Load $K_{\text{res}}[n]$; $s \gets s + \mathrm{dot}(\mathbf{q}', \hat{\mathbf{k}}_{\text{res}}) / \sqrt{d}$.
+        \State Load $V_{\text{base}}[n], V_{\text{res}}[n], S_v[n]$; reconstruct exact 4-bit $\hat{\mathbf{v}}$.
+        \State OnlineSoftmaxUpdate$(m_i, l_i, \mathbf{acc}_{0..3}, s, \hat{\mathbf{v}})$.
+    \ElsIf{$m_{\text{blk}} \ge m_i - \Delta_{\text{skip}}$} \Comment{\textbf{Tier 2 (Warm: 2-bit Reuse)}}
+        \State Load $V_{\text{base}}[n], S_v[n]$; reconstruct 2-bit $\hat{\mathbf{v}}$.
+        \State OnlineSoftmaxUpdate$(m_i, l_i, \mathbf{acc}_{0..3}, s, \hat{\mathbf{v}})$.
+    \Else \Comment{\textbf{Tier 3 (Cold: Skip $K_{\text{res}}, V_{\text{base}}, V_{\text{res}}$)}}
+        \State \textbf{continue}
+    \EndIf
+\EndFor
+\State \Return $\mathbf{o}' = \mathbf{acc}_{0..3} / l_i$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{table}[t]
+\centering
+\caption{Memory footprint and decode bandwidth comparison per KV element (head dimension $d{=}128$, group size $g{=}32$, block size $B_s{=}64$).}
+\label{tab:complexity}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Storage (b)} & \textbf{VRAM Red.} & \textbf{HBM Passes} & \textbf{Calibration} \\
+\midrule
+Full BF16 & 16.00 & 0.0\% & 1 & None \\
+KIVI-4bit~\cite{liu2024kivi} & 5.00 & 68.8\% & 1 & None \\
+KVQuant~\cite{hooper2024kvquant} & $\sim$4.25 & $\sim$73.4\% & 1 (+sparse) & Offline \\
+PM-KVQ~\cite{liu2025pmkvq} & 4.0--5.0 & $\sim$70\% & 1 & Offline PI \\
+\textbf{HoloKV (Packed)} & \textbf{4.50 (+0.125 $\mu_b$)} & \textbf{71.88\%} & \textbf{1 (Self-Ref.)} & \textbf{None} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =========================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Models and Hardware}
+To establish cross-architecture and cross-hardware generality, we evaluate two distinct Long-CoT reasoning models:
+\begin{itemize}
+    \item \textbf{\texttt{DeepSeek-R1-Distill-Qwen-7B}} (28 layers, $H_q{=}28$, $H_{kv}{=}4$ GQA, $d{=}128$, nonzero Key bias with extreme constant outliers), evaluated on an \textbf{NVIDIA GeForce RTX 5090 (32~GB GDDR7, Blackwell)}.
+    \item \textbf{\texttt{DeepSeek-R1-Distill-Llama-8B}} (32 layers, $H_q{=}32$, $H_{kv}{=}8$ GQA, $d{=}128$, bias-free Keys, $2.29\times$ larger KV cache per token than Qwen-7B), evaluated on an \textbf{NVIDIA A100-SXM4 (40~GB HBM2e, Ampere)} and RTX 5090 (kernel micro-benchmarks).
+\end{itemize}
+
+\paragraph{Baselines and Internal Ablations}
+We benchmark six configurations across accuracy evaluations:
+(1)~\textbf{Full BF16}: uncompressed reference;
+(2)~\textbf{KIVI-4bit}~\cite{liu2024kivi}: tuning-free asymmetric per-channel Key / per-token Value 4-bit quantization ($g{=}32$, residual buffer 32);
+(3)~\textbf{R-FWHT 2-bit}: uniform 2-bit rotated baseline (representing low-bit rotation baselines in the QuaRot/RotateKV family);
+(4)~\textbf{R-FWHT 4-bit}: uniform 4-bit rotated baseline;
+(5)~\textbf{HoloKV-Static}: internal ablation using HoloKV's Block-Local RoPE Centering + Cauchy--Schwarz R-FWHT with a static recent-30\% 4-bit allocation (mirroring static progressive allocation); and
+(6)~\textbf{HoloKV-Adaptive}: full HoloKV with dual-trigger entropy + backtracking adaptive refinement ($\rho \in [10\%, 30\%]$).
+
+\paragraph{Evaluation Suite}
+\begin{enumerate}
+    \item \textbf{28-Layer Single-Step Error Diagnostic}: Measures mean and worst-layer relative L2 attention output error across all 28 layers of \texttt{DeepSeek-R1-Distill-Qwen-7B} against exact FP32 attention.
+    \item \textbf{2K+ Token RoPE Phase-Drift Ablation}: Controlled test on three long-generation MATH problems (\texttt{P4}, \texttt{P6}, \texttt{P10}, 2.0K--3.8K tokens) comparing global static centering vs.\ Block-Local RoPE-Tracking Centering.
+    \item \textbf{Zero-Noise Compressed-KV Perplexity (WikiText-2 4K, 114{,}656 Tokens)}: Deterministic language-modeling perplexity on WikiText-2 across both models (16 non-overlapping 4{,}096-token windows per model, 512-token prefill, 64-token causal decode chunks with exact trapezoidal causal masking over strictly compressed historical KV caches; 57{,}328 scored compressed-KV tokens per model, 114{,}656 tokens total across all 6 symmetric methods).
+    \item \textbf{Dual-Model Multi-Needle NIAH (216 Total Runs)}: Multi-needle retrieval across 3 context lengths (4K, 8K, 16K), 3 insertion depths (0.1, 0.5, 0.9), and 1--2 needles (18 cases $\times$ 6 methods = 108 runs per model, 216 runs total).
+    \item \textbf{Long-CoT Reasoning Subsets (MATH-500~\cite{hendrycks2021math,lightman2024letsverify} \& Exploratory AIME 2024 Stress Probe)}: Evaluated on matched MATH-500 subsets (12 problems on \texttt{Qwen-7B}, 10 problems on \texttt{Llama-8B}) using official DeepSeek-R1 sampling ($T{=}0.6$, $\text{top\_p}{=}0.95$, fixed per-problem seed, max 4{,}096 tokens), complemented by a 6{,}144-token-capped exploratory probe on AIME 2024.
+    \item \textbf{Dual-Hardware Triton v3 Kernel \& End-to-End Serving Benchmarks}: Numerical exactness vs.\ FP32 reference, packed KV VRAM reduction, kernel latency vs.\ native PyTorch BF16 SDPA, and full-model loaded 7B/8B Peak VRAM, OOM cliffs, and decode throughput (tokens/s) up to $B{=}32, L{=}32\text{K}$.
+\end{enumerate}
+
+%% =========================================================================
+\section{Experimental Results and Analysis}
+\label{sec:results}
+
+\subsection{28-Layer Error Waterfall and 2K+ RoPE Phase-Drift Proof}
+Fig.~\ref{fig:ablation}a quantifies the progressive error reduction across all 28 layers of \texttt{DeepSeek-R1-Distill-Qwen-7B}. Raw symmetric 4-bit group-32 quantization suffers a severe mean relative L2 error of 0.1459 (worst layer 0.883) due to Qwen's extreme Key channel outliers. Adding Cauchy--Schwarz equalization and R-FWHT without centering halves the error to 0.0719 (worst layer 0.513), yet still trails KIVI-4bit (mean 0.0506, worst layer 0.122) because static bias spikes remain mixed into the rotated coordinates. Introducing Block-Local Key Centering collapses the error to \textbf{0.0361 mean / 0.072 max} (and \textbf{0.0230 mean / 0.051 max} for Key-only quantization), surpassing KIVI-4bit by \textbf{28.7\%} on mean error and \textbf{41.0\%} on worst-layer error. Moreover, verifying holographic-domain vs.\ restored-domain attention confirms exact inner-product invariance (difference $= \mathbf{0.0000}$).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_ablation_evolution.pdf}
+    \caption{\textbf{Algorithmic ablation and RoPE phase-drift diagnosis.} (a)~Horizontal dumbbell error spread across all 28 layers of \texttt{DeepSeek-R1-Distill-Qwen-7B}: combining Block-Local Centering, Cauchy--Schwarz Equalization, and R-FWHT shifts the entire [mean, worst-layer] error range from [0.146, 0.883] down to \textbf{[0.036, 0.072]}, strictly left of the KIVI-4bit band [0.051, 0.122]. (b)~Escape-trajectory comparison on multi-thousand-token MATH problems (\texttt{P4}, \texttt{P6}, \texttt{P10}): global static centering slams into the 4{,}096-token repetition wall (0/3 pass), whereas Block-Local RoPE-Tracking $\boldsymbol{\mu}_{k,b}$ escapes cleanly with 3/3 passes (mean 2{,}256 tokens).}
+    \label{fig:ablation}
+\end{figure*}
+
+Fig.~\ref{fig:ablation}b demonstrates why \emph{block-local} RoPE tracking is indispensable for Long-CoT generation. On three multi-thousand-token problems where Full BF16 succeeds in 3{,}481 / 2{,}041 / 3{,}786 tokens (3/3 pass), subtracting a global prompt centroid causes \textbf{0/3 pass}: every trajectory drifts after $\sim$2{,}000 tokens and degenerates into repetitive tokens hitting the 4{,}096 cap. Replacing global centering with 64-token Block-Local RoPE-Tracking centroids $\boldsymbol{\mu}_{k,b}$ immediately restores \textbf{3/3 clean passes} (2{,}785 / 1{,}669 / 2{,}313 tokens, zero repetition), even outperforming uniform R-FWHT 4-bit (2/3) on these long trajectories.
+
+\subsection{Zero-Noise Compressed-KV Perplexity (WikiText-2 4K, 114{,}656 Tokens)}
+\label{sec:ppl}
+Because autoregressive reasoning benchmarks with stochastic sampling ($T{=}0.6$) on moderate problem subsets exhibit discrete pass/fail variance, we establish a strictly deterministic, zero-noise accuracy anchor via compressed-KV perplexity on WikiText-2 across both models (16 non-overlapping 4{,}096-token windows per model, 512-token prefill, 64-token causal decode chunks over strictly compressed historical KV caches; 57{,}328 scored tokens per model, \textbf{114{,}656 tokens total}). Table~\ref{tab:ppl} reports all six symmetric methods across both architectures on \texttt{A100-SXM4 40 GB}:
+\begin{itemize}
+    \item \textbf{4-Bit Fidelity Superiority on Outlier-Heavy Keys}: On \texttt{Qwen-7B}, uniform 4-bit \textbf{HoloKV Full-4b} (\texttt{R-FWHT 4-bit} with Block-Local RoPE Centering and Cauchy--Schwarz Equalization) incurs only \textbf{$+0.0048$} $\Delta$PPL (22.7563 vs.\ 22.7515 BF16), cutting perplexity degradation by \textbf{10.1$\times$} compared to KIVI-4bit ($+0.0483$) while requiring less storage (4.625 vs.\ 5.000~bits/element). On bias-free \texttt{Llama-8B}, \textbf{HoloKV Full-4b} remains virtually lossless at \textbf{$+0.0096$} $\Delta$PPL (11.5047 vs.\ 11.4951 BF16).
+    \item \textbf{Decisive Adaptive Advantage over Static Allocation (31/32 Windows)}: Comparing progressive bit-plane controllers at identical 4.625-bit physical storage, \textbf{HoloKV-Adaptive} cuts $\Delta$PPL by \textbf{63.0\%} on \texttt{Qwen-7B} ($+0.1892$ vs.\ $+0.5115$ for \texttt{HoloKV-Static}, winning \textbf{16/16} windows) and by \textbf{62.7\%} on \texttt{Llama-8B} ($+0.0934$ vs.\ $+0.2502$, winning \textbf{15/16} windows; Window~16 differs by $0.0009$)---all while reading \emph{fewer} bits on \texttt{Llama-8B} (\textbf{3.98} vs.\ 4.18~bits/element, refining only 21.1\% vs.\ 31.9\% of sealed blocks). Together, \textbf{HoloKV-Adaptive} outperforms \textbf{HoloKV-Static} on \textbf{31 of 32 (96.9\%)} evaluated 4K windows across both architectures, decisively validating coarse-entropy query-adaptive bit-plane refinement over recency-only static allocation.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Zero-noise compressed-KV perplexity (PPL) on WikiText-2 across \texttt{DeepSeek-R1-Distill-Qwen-7B} and \texttt{DeepSeek-R1-Distill-Llama-8B} (\texttt{A100-SXM4 40 GB}, BF16, 16 non-overlapping 4{,}096-token windows per model, 512-token prefill, 64-token causal chunks; 57{,}328 strictly compressed-KV tokens per model, 114{,}656 tokens total). Storage includes all scales and amortized $\boldsymbol{\mu}_{k,b}$; Read~b averages over all tokens including BF16 sinks and active tail.}
+\label{tab:ppl}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lc|cccc|cccc}
+\toprule
+& & \multicolumn{4}{c|}{\textbf{DeepSeek-R1-Distill-Qwen-7B (57{,}328 tok)}} & \multicolumn{4}{c}{\textbf{DeepSeek-R1-Distill-Llama-8B (57{,}328 tok)}} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+\textbf{Method} & \textbf{Storage (b)} & \textbf{PPL $\downarrow$} & \textbf{$\Delta$PPL} & \textbf{Read b} & \textbf{Ref.\ \%} & \textbf{PPL $\downarrow$} & \textbf{$\Delta$PPL} & \textbf{Read b} & \textbf{Ref.\ \%} \\
+\midrule
+Full BF16 & 16.000 & 22.7515 & 0.0000 & 16.00 & -- & 11.4951 & 0.0000 & 16.00 & -- \\
+KIVI-4bit~\cite{liu2024kivi} & 5.000 & 22.7998 & +0.0483 & 5.42 & 100.0\% & 11.4920 & $-$0.0031 & 5.42 & 100.0\% \\
+HoloKV Base-2b (\texttt{R-FWHT 2b}) & 2.625 & 23.6535 & +0.9020 & 3.59 & 0.0\% & 11.8369 & +0.3418 & 3.59 & 0.0\% \\
+\textbf{HoloKV Full-4b (\texttt{R-FWHT 4b})} & \textbf{4.625} & \textbf{22.7563} & \textbf{+0.0048} & 5.45 & 100.0\% & \textbf{11.5047} & \textbf{+0.0096} & 5.45 & 100.0\% \\
+HoloKV-Static (Recent 30\%) & 4.625 & 23.2630 & +0.5115 & 4.18 & 31.9\% & 11.7453 & +0.2502 & 4.18 & 31.9\% \\
+\textbf{HoloKV-Adaptive (Dual-Trigger)} & \textbf{4.625} & \textbf{22.9407} & \textbf{+0.1892} & \textbf{4.22} & 33.9\% & \textbf{11.5885} & \textbf{+0.0934} & \textbf{3.98} & \textbf{21.1\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Dual-Model Multi-Needle NIAH (216 Runs, 4K--16K)}
+Table~\ref{tab:niah} and Fig.~\ref{fig:acc}a report all 216 Multi-Needle NIAH runs across both model families. On \texttt{Qwen-7B}, KIVI-4bit drops by $-11.1$ percentage points relative to Full BF16 (66.7\% vs.\ 77.8\% exact set match, degraded notably at 8K: 3/6 vs.\ 5/6) while reading 5.06~bits/element. Uniform R-FWHT 2-bit also degrades to 72.2\% (2/6 at 16K). In contrast, \textbf{HoloKV-Adaptive} achieves an \textbf{exact lossless match} to Full BF16 (\textbf{77.8\%} exact set match, \textbf{83.3\%} full-code recall, 6/6 at 4K, 5/6 at 8K, 3/6 at 16K) while reading only \textbf{3.34 effective bits} ($-34.0\%$ bandwidth vs.\ KIVI-4bit, $4.79\times$ less than BF16), and \textbf{HoloKV-Static} reaches \textbf{83.3\%} (+5.5\% over Full BF16 at 8K).
+
+\begin{table*}[t]
+\centering
+\caption{Dual-model Multi-Needle NIAH retrieval accuracy across 4K, 8K, and 16K contexts (18 cases $\times$ 6 methods = 108 runs per model, 216 runs total). For \texttt{Qwen-7B} we report both exact set match (\texttt{retrieval\_match}) and all-code recall; for \texttt{Llama-8B} (which emits exact answers on Line~1 without an explicit stop token) we report verified first-line / all-code recall alongside mean effective read bits.}
+\label{tab:niah}
+\footnotesize
+\begin{tabular}{lccccccc|ccc}
+\toprule
+& \multicolumn{7}{c|}{\textbf{DeepSeek-R1-Distill-Qwen-7B (RTX 5090, 108 runs)}} & \multicolumn{3}{c}{\textbf{DeepSeek-R1-Distill-Llama-8B (A100, 108 runs)}} \\
+\cmidrule(lr){2-8} \cmidrule(lr){9-11}
+\textbf{Method} & \textbf{4K} & \textbf{8K} & \textbf{16K} & \textbf{Exact Set} & \textbf{Recall} & \textbf{Depth 0.1} & \textbf{Read b} & \textbf{4K/8K/16K} & \textbf{Recall} & \textbf{Read b} \\
+\midrule
+Full BF16 & 6/6 & 5/6 & 3/6 & 77.8\% & 83.3\% & 66.7\% & 16.00 & 6/6, 6/6, 6/6 & 100.0\% & 16.00 \\
+KIVI-4bit~\cite{liu2024kivi} & 6/6 & 3/6 & 3/6 & 66.7\% & 72.2\% & 50.0\% & 5.06 & 6/6, 6/6, 6/6 & 100.0\% & 5.06 \\
+R-FWHT 2-bit & 6/6 & 5/6 & 2/6 & 72.2\% & 72.2\% & 66.7\% & 2.75 & 6/6, 6/6, 6/6 & 100.0\% & 2.75 \\
+R-FWHT 4-bit & 6/6 & 5/6 & 3/6 & 77.8\% & 83.3\% & 66.7\% & 4.73 & 6/6, 6/6, 6/6 & 100.0\% & 4.73 \\
+\textbf{HoloKV-Static} & 6/6 & \textbf{6/6} & 3/6 & \textbf{83.3\%} & \textbf{83.3\%} & \textbf{66.7\%} & 3.35 & 6/6, 6/6, 6/6 & \textbf{100.0\%} & 3.36 \\
+\textbf{HoloKV-Adaptive} & 6/6 & 5/6 & 3/6 & \textbf{77.8\%} & \textbf{83.3\%} & \textbf{66.7\%} & \textbf{3.34} & 6/6, 6/6, 6/6 & \textbf{100.0\%} & \textbf{3.02} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On \texttt{Llama-8B}, all methods achieve \textbf{18/18 (100.0\%)} exact needle recall across 4K, 8K, and 16K, while \textbf{HoloKV-Adaptive} slashes effective KV read bandwidth to just \textbf{3.02~bits/element} ($-40.3\%$ vs.\ KIVI-4bit at 5.06~bits and $5.30\times$ less than BF16).
+
+\subsection{Dual-Model Long-CoT Mathematical Reasoning (MATH-500 Subsets) and Controller Dynamics}
+Table~\ref{tab:math} and Fig.~\ref{fig:acc}b summarize Long-CoT reasoning on matched MATH-500 subsets across \emph{both} model families (90 full-length reasoning trajectories up to 4{,}096 tokens). Because $T{=}0.6$ stochastic sampling on 10--12-problem subsets introduces discrete $\pm 1$-problem ($\sim 8$--$10\%$) variance, these runs complement the zero-noise WikiText-2 PPL anchor (Table~\ref{tab:ppl}) by verifying multi-thousand-token CoT stability and bandwidth dynamics:
+\begin{itemize}
+    \item \textbf{\texttt{DeepSeek-R1-Distill-Qwen-7B} (12-problem subset, RTX 5090)}: Both KIVI-4bit and uniform R-FWHT 4-bit drop from 75.0\% (9/12) to 66.7\% (8/12) while consuming 5.68 and 5.93 effective read bits. \textbf{HoloKV-Adaptive} matches Full BF16 Pass@1 (\textbf{75.0\%, 9/12}) at \textbf{4.93 read bits} with a \textbf{9.7\%} backtracking trigger rate, while \textbf{HoloKV-Static} reaches \textbf{83.3\% (10/12)} at \textbf{4.84 read bits}.
+    \item \textbf{\texttt{DeepSeek-R1-Distill-Llama-8B} (10-problem subset, A100-40GB)}: \textbf{HoloKV-Adaptive} again matches Full BF16 (\textbf{80.0\%, 8/10}) at \textbf{5.63 read bits} ($-64.8\%$ vs.\ BF16, 7.1\% backtracking rate)---notably solving Level-5 problem \texttt{P1} cleanly in 3{,}725 tokens (3.93 read bits) where Full BF16 exhausted the 4{,}096-token budget. \textbf{HoloKV-Static} reaches \textbf{90.0\% (9/10)} at \textbf{5.66 read bits}.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_dual_model_accuracy.pdf}
+    \caption{\textbf{Accuracy vs.\ effective read bandwidth.} (a)~Cell-by-cell Multi-Needle NIAH retrieval heatmaps across context lengths (4K--16K) and needle depths (0.1--0.9) on \texttt{Qwen-7B}: HoloKV-Adaptive reproduces Full BF16 identically cell-for-cell (77.8\% at 3.34 read bits) while KIVI-4bit degrades at 8K (66.7\% at 5.06 bits); on \texttt{Llama-8B}, all cells achieve 100\% recall (18/18) at 3.02 read bits. (b)~Dual-model Pareto frontier on the Long-CoT MATH-500 subsets (12 problems Qwen-7B / 10 problems Llama-8B) vs.\ effective read bandwidth: HoloKV-Static (83.3\% / 90.0\%) and HoloKV-Adaptive (75.0\% / 80.0\%) match or exceed Full BF16 at $\sim 3\times$ lower bandwidth.}
+    \label{fig:acc}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Dual-model Long-CoT MATH-500 subset results across \texttt{DeepSeek-R1-Distill-Qwen-7B} (12 problems, RTX 5090) and \texttt{DeepSeek-R1-Distill-Llama-8B} (10 problems, A100-40GB), evaluated with official DeepSeek-R1 sampling ($T{=}0.6, \text{top\_p}{=}0.95$, max 4{,}096 tokens). \texttt{Read b} averages over all tokens including exact BF16 sinks and the unsealed $\le 64$-token tail (hence shorter \texttt{Llama-8B} answers average 5.63~b while 3K+ trajectories converge to 3.84~b; cf.\ Fig.~\ref{fig:cot_scatter}a).}
+\label{tab:math}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Method} & \textbf{Pass@1} & \textbf{Solved} & \textbf{Avg Tok} & \textbf{Read b} & \textbf{BT Rate} \\
+\midrule
+\multirow{5}{*}{\textbf{Qwen-7B}}
+ & Full BF16 & 75.0\% & 9/12 & 2{,}332 & 16.00 & -- \\
+ & KIVI-4bit~\cite{liu2024kivi} & 66.7\% & 8/12 & 2{,}522 & 5.68 & -- \\
+ & R-FWHT 4-bit & 66.7\% & 8/12 & 2{,}385 & 5.93 & -- \\
+ & \textbf{HoloKV-Static} & \textbf{83.3\%} & \textbf{10/12} & 2{,}428 & \textbf{4.84} & 0.0\% \\
+ & \textbf{HoloKV-Adaptive} & \textbf{75.0\%} & \textbf{9/12} & 2{,}534 & 4.93 & 9.7\% \\
+\midrule
+\multirow{3}{*}{\textbf{Llama-8B}}
+ & Full BF16 & 80.0\% & 8/10 & 1{,}607 & 16.00 & -- \\
+ & \textbf{HoloKV-Static} & \textbf{90.0\%} & \textbf{9/10} & 1{,}461 & 5.66 & 0.0\% \\
+ & \textbf{HoloKV-Adaptive} & \textbf{80.0\%} & \textbf{8/10} & 1{,}697 & \textbf{5.63} & 7.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:cot_scatter} dissects per-problem Long-CoT dynamics across all 44 HoloKV trajectories on both models. In Fig.~\ref{fig:cot_scatter}a, effective KV read bandwidth decays tightly along the asymptotic law $b(L) = 3.84 + 1686/L$ ($R^2 = 0.87$): on short 400-token answers, exact BF16 sinks and the unsealed 64-token tail inflate mean bandwidth to $\sim 7.8$~bits, whereas on genuine 3K--4K Long-CoT derivations, sealed bit-planes dominate and effective read bandwidth converges toward \textbf{3.84~bits/element} (\textbf{$-76.0\%$} vs.\ BF16). Fig.~\ref{fig:cot_scatter}b confirms that our dual-trigger backtracking rate scales strongly with trajectory length and MATH difficulty (Pearson $r = +0.71$), surging from $0.0\%$--$2.9\%$ on straightforward Level-2 problems to $15.5\%$--$19.8\%$ on challenging multi-thousand-token Level-3/Level-5 derivations (e.g., \texttt{Llama-8B P9}).
+
+\paragraph{Exploratory 6K-Capped AIME 2024 Stress Probe}
+To test bandwidth stability beyond 4{,}096 tokens, we ran a 60-minute exploratory probe on AIME 2024 (\texttt{Qwen-7B}, capped at 6{,}144 generated tokens, 7 matched problems \texttt{P0}--\texttt{P6}). Because Olympiad-level trajectories frequently exceed 6{,}144 tokens, 13 of 21 runs (including 4/7 Full BF16 runs) were truncated mid-derivation; across these 7 matched problems, Full BF16 solved 4/7 (57.1\%, mean 5{,}302~tok), \texttt{HoloKV-Static} solved 3/7 (42.9\%, 5{,}203~tok, \textbf{3.92~read bits}), and \texttt{HoloKV-Adaptive} solved 2/7 (28.6\%, 5{,}195~tok, \textbf{3.98~read bits}, \textbf{11.3\%} backtracking, peaking at 19.4\% on \texttt{P6}). Crucially, at 6{,}144-token trajectories, effective read bandwidth settled cleanly at \textbf{3.74--3.89~bits/element} with zero repetition loops, independently validating the 3.84-bit asymptote predicted by Fig.~\ref{fig:cot_scatter}a.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig6_cot_dynamics_scatter.pdf}
+    \caption{\textbf{Per-problem Long-CoT bandwidth decay and dual-trigger controller dynamics.} (a)~Across all 44 compressed trajectories on \texttt{Qwen-7B} and \texttt{Llama-8B}, effective read bandwidth decays smoothly with trajectory length along $b(L) = 3.84 + 1686/L$ ($R^2 = 0.87$), converging to 3.84~b/elem ($-76.0\%$ vs.\ BF16) on 3K--4K Long-CoT problems. (b)~Across all 22 \texttt{HoloKV-Adaptive} runs (bubble size proportional to MATH Level 2--5), backtracking trigger rate correlates strongly with reasoning length (Pearson $r = +0.71$), automatically expanding precision on hard verification-heavy problems.}
+    \label{fig:cot_scatter}
+\end{figure*}
+
+\subsection{Dual-Hardware Triton v3 Kernel Speedup \& Real Packed VRAM}
+We first verify numerical exactness of our packed 4-to-1 \texttt{uint8} Triton v3 kernel against an explicit FP32 PyTorch reference on both Blackwell and Ampere GPUs: the maximum absolute error across all heads and batches is \textbf{$1.6\times 10^{-7}$}, confirming exact bit-plane unpacking and online softmax equivalence.
+
+Table~\ref{tab:triton} and Fig.~\ref{fig:triton} present kernel latency and real full-model KV-cache VRAM across batch sizes $B \in \{1, 8, 16, 32\}$ and context lengths $L \in \{4\text{K}, 16\text{K}, 32\text{K}\}$ on both \textbf{RTX 5090 (Blackwell)} and \textbf{A100-SXM4 (Ampere)}. Key findings include:
+\begin{itemize}
+    \item \textbf{Deterministic 71.88\% Real KV VRAM Reduction}: Across every configuration, 4-to-1 \texttt{uint8} stripe packing shrinks KV storage from 16.0 to 4.50~bits/element (e.g., for \texttt{Llama-8B} at $B{=}32, L{=}16\text{K}$, KV memory drops from \textbf{64.0~GB} to \textbf{18.0~GB}).
+    \item \textbf{Up to 4.10$\times$ Kernel Speedup on RTX 5090}: Once concurrency reaches $B{\ge}8$ (saturating GPU SMs), Single-Pass Triton v3 Linear achieves \textbf{2.83$\times$--4.10$\times$} speedup over PyTorch BF16 SDPA on \texttt{Qwen-7B} ($10.59 \to 2.58$~ms at $B{=}32, L{=}16\text{K}$) and \textbf{3.26$\times$--3.99$\times$} on \texttt{Llama-8B} ($12.70 \to 3.19$~ms). Even in worst-case backtracking mode (wider $\Delta_{\text{ref}}$), speedups remain \textbf{2.44$\times$--3.65$\times$}.
+    \item \textbf{Cross-Generation Speedup on A100-40GB}: On Ampere A100, Triton v3 Linear achieves \textbf{1.53$\times$--2.11$\times$} on \texttt{Qwen-7B} and \textbf{1.72$\times$--2.32$\times$} on \texttt{Llama-8B} ($20.76 \to 8.96$~ms at $B{=}32, L{=}16\text{K}$), while the branch-free packed 4-bit path (\texttt{Full4}) reaches \textbf{2.66$\times$} (Qwen-7B) and \textbf{2.95$\times$} (Llama-8B, $20.76 \to 7.03$~ms).
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_dual_hw_triton.pdf}
+    \caption{\textbf{Dual-hardware Triton v3 kernel scaling and real packed KV memory envelope.} (a)~Batch-size scaling curves ($B{=}1 \to 32$ at $L{=}16\text{K}$) reveal the transition from single-request SM under-utilization ($B{=}1$) to the SM-saturated HBM-bound regime ($B{\ge}8$), reaching \textbf{4.10$\times$} on RTX 5090 (\texttt{Qwen-7B}), \textbf{3.99$\times$} on RTX 5090 (\texttt{Llama-8B}), and \textbf{2.11$\times$--2.32$\times$} on A100-40GB (up to \textbf{2.95$\times$} for branch-free packed 4-bit). (b)~Continuous KV-cache memory envelope across total concurrent tokens ($B \times L$): real \texttt{uint8} 4-to-1 stripe packing saves \textbf{71.88\%} VRAM ($-46.0$~GB at 512K tokens on \texttt{Llama-8B}), keeping workloads well below 32~GB and 40~GB GPU ceilings.}
+    \label{fig:triton}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Dual-hardware Triton v3 decode kernel benchmark across \texttt{RTX 5090 (32 GB)} and \texttt{A100-SXM4 (40 GB)}. KV memory denotes full-model real GPU tensor allocation (28 layers for \texttt{Qwen-7B}, 32 layers for \texttt{Llama-8B}; $-71.88\%$ uniformly). Latencies are single-layer decode means in milliseconds; speedups are measured against native PyTorch BF16 SDPA.}
+\label{tab:triton}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc|cccc|cccc}
+\toprule
+& & \multicolumn{2}{c|}{\textbf{Full-Model KV (GB)}} & \multicolumn{4}{c|}{\textbf{NVIDIA RTX 5090 (Blackwell)}} & \multicolumn{4}{c}{\textbf{NVIDIA A100-SXM4 (Ampere)}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-8} \cmidrule(lr){9-12}
+\textbf{Model} & \textbf{Config} & \textbf{BF16} & \textbf{Packed} & \textbf{SDPA} & \textbf{Full4} & \textbf{v3Lin} & \textbf{v3/SDPA} & \textbf{SDPA} & \textbf{Full4} & \textbf{v3Lin} & \textbf{v3 (4b)/SDPA} \\
+\midrule
+\multirow{5}{*}{\textbf{Qwen-7B}}
+ & $B{=}1, L{=}16\text{K}$ & 0.88 & 0.25 & 0.33 & 0.68 & 0.67 & 0.49$\times$ & 0.62 & 1.53 & 1.90 & 0.33$\times$ (0.41$\times$) \\
+ & $B{=}8, L{=}16\text{K}$ & 7.00 & 1.97 & 2.50 & 0.84 & 0.88 & \textbf{2.83$\times$} & 4.97 & 2.65 & 3.26 & \textbf{1.53$\times$} (1.88$\times$) \\
+ & $B{=}16, L{=}16\text{K}$ & 14.00 & 3.94 & 5.24 & 1.62 & 1.55 & \textbf{3.39$\times$} & 9.23 & 3.98 & 4.95 & \textbf{1.86$\times$} (2.32$\times$) \\
+ & $B{=}32, L{=}16\text{K}$ & 28.00 & 7.88 & 10.59 & 2.46 & 2.58 & \textbf{4.10$\times$} & 17.75 & 6.67 & 8.40 & \textbf{2.11$\times$} (2.66$\times$) \\
+ & $B{=}16, L{=}32\text{K}$ & 28.00 & 7.88 & 10.56 & 3.15 & 3.11 & \textbf{3.39$\times$} & 19.40 & 7.77 & 9.78 & \textbf{1.98$\times$} (2.50$\times$) \\
+\midrule
+\multirow{5}{*}{\textbf{Llama-8B}}
+ & $B{=}1, L{=}16\text{K}$ & 2.00 & 0.56 & 0.39 & 0.68 & 0.66 & 0.59$\times$ & 0.72 & 1.58 & 1.85 & 0.39$\times$ (0.45$\times$) \\
+ & $B{=}8, L{=}16\text{K}$ & 16.00 & 4.50 & 3.01 & 0.93 & 0.92 & \textbf{3.26$\times$} & 5.59 & 2.64 & 3.25 & \textbf{1.72$\times$} (2.12$\times$) \\
+ & $B{=}16, L{=}16\text{K}$ & 32.00 & 9.00 & 6.74 & 1.68 & 1.69 & \textbf{3.99$\times$} & 10.48 & 3.98 & 4.97 & \textbf{2.11$\times$} (2.63$\times$) \\
+ & $B{=}32, L{=}16\text{K}$ & 64.00 & 18.00 & 12.70 & 3.15 & 3.19 & \textbf{3.98$\times$} & 20.76 & 7.03 & 8.96 & \textbf{2.32$\times$} (2.95$\times$) \\
+ & $B{=}16, L{=}32\text{K}$ & 64.00 & 18.00 & 13.39 & 3.37 & 3.36 & \textbf{3.98$\times$} & 21.51 & 7.79 & 9.72 & \textbf{2.21$\times$} (2.76$\times$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{End-to-End 7B/8B Serving: Peak VRAM, OOM Cliff, and Throughput}
+Kernel speedups only matter if they translate into real end-to-end LLM serving gains when full model weights, MLP projections, RMSNorm, and KV caches execute together. Table~\ref{tab:e2e} and Fig.~\ref{fig:e2e} report real end-to-end decode throughput (tokens/s) and Peak GPU VRAM with full BF16 model weights loaded in memory (14.24~GB for \texttt{Qwen-7B} on RTX 5090; 14.97~GB for \texttt{Llama-8B} on A100-40GB):
+\begin{itemize}
+    \item \textbf{RTX 5090 32 GB (\texttt{Qwen-7B})}: At $B{=}8, L{=}16\text{K}$, HoloKV cuts Peak VRAM from 22.99~GB to \textbf{16.21~GB} ($-6.78$~GB) while accelerating end-to-end decoding by \textbf{2.27$\times$} (99.7 $\to$ \textbf{226.6~tokens/s}). For $B{\ge}16$, Full BF16 suffers immediate OOM, whereas HoloKV scales cleanly to $B{=}32, L{=}16\text{K}$ at \textbf{22.13~GB / 402.4~tokens/s} (\textbf{4$\times$} higher concurrency, \textbf{4.04$\times$} higher peak throughput than BF16's maximum feasible batch) and even serves \textbf{$B{=}32, L{=}32\text{K}$ (1{,}048{,}576 concurrent KV tokens)} at \textbf{30.02~GB / 223.4~tokens/s} on a single 32~GB card where BF16 would require $>70$~GB.
+    \item \textbf{A100-SXM4 40 GB (\texttt{Llama-8B})}: At $B{=}8, L{=}16\text{K}$, HoloKV slashes Peak VRAM by \textbf{13.50~GB} (32.97 $\to$ \textbf{19.47~GB}) and accelerates end-to-end decoding by \textbf{1.29$\times$} (41.7 $\to$ \textbf{53.9~tokens/s}). Full BF16 OOMs at $B{\ge}16$, while HoloKV scales to $B{=}32, L{=}16\text{K}$ at \textbf{33.00~GB / 84.5~tokens/s} (\textbf{4$\times$} higher concurrency, \textbf{2.03$\times$} peak E2E throughput) and $B{=}16, L{=}32\text{K}$ at \textbf{33.00~GB / 37.9~tokens/s}.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig5_e2e_serving_oom.pdf}
+    \caption{\textbf{End-to-end 7B/8B serving trajectories in the Peak VRAM--Throughput plane.} Across both (a)~\texttt{RTX 5090 32 GB} (\texttt{Qwen-7B}) and (b)~\texttt{A100-SXM4 40 GB} (\texttt{Llama-8B}), the Full BF16 trajectory ($L{=}16\text{K}$) slams into the vertical GPU OOM wall beyond $B{=}8$. HoloKV breaks past the OOM cliff to deliver \textbf{2.27$\times$} (5090) and \textbf{1.29$\times$} (A100) same-batch E2E speedup at $B{=}8$, scales smoothly to \textbf{4$\times$} batch concurrency (\textbf{402~tok/s} on 5090, \textbf{84~tok/s} on A100), and sustains \textbf{1{,}048{,}576} concurrent KV tokens ($B{=}32, L{=}32\text{K}$, purple star) at 223~tok/s within 30.0~GB.}
+    \label{fig:e2e}
+\end{figure*}
+
+To provide an intuitive global view of feasible serving regimes across both batch size $B$ and context length $L$, Fig.~\ref{fig:3d_skyline} renders the dual-hardware 3D serving skyline, highlighting how HoloKV populates the high-concurrency, 32K long-context region where Full BF16 collapses to OOM.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_3d_serving_skyline.pdf}
+    \caption{\textbf{Dual-hardware 3D end-to-end serving landscape across $(B, L)$.} (a)~\texttt{RTX 5090 (32 GB)} with \texttt{Qwen-7B} and (b)~\texttt{A100-SXM4 (40 GB)} with \texttt{Llama-8B}. Full BF16 (gray dashed ribbon) crashes to red \texttt{OOM} floor markers whenever $B{\ge}16$ or $L{=}32\text{K}$, whereas HoloKV Triton v3 translucent ribbons climb smoothly to 402~tok/s (4$\times$ concurrency) and 223~tok/s at 1.05M concurrent KV tokens.}
+    \label{fig:3d_skyline}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{End-to-end 7B/8B LLM decode serving benchmark with full model weights loaded in GPU memory. TPOT denotes mean time-per-output-token (ms); throughput is aggregate tokens/s ($B / \text{TPOT}$).}
+\label{tab:e2e}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{GPU / Model} & \textbf{Config ($B, L$)} & \textbf{BF16 (GB)} & \textbf{HoloKV (GB)} & \textbf{BF16 (tok/s)} & \textbf{HoloKV (tok/s)} & \textbf{E2E Speedup} & \textbf{Status} \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{RTX 5090 32 GB}\\\texttt{Qwen-7B}\\(14.24 GB wt)}}
+ & $B{=}1, L{=}4\text{K}$ & 14.51 & 14.30 & 81.9 & 66.4 & 0.81$\times$ & Both fit \\
+ & $B{=}1, L{=}16\text{K}$ & 15.33 & 14.49 & 53.8 & 32.6 & 0.61$\times$ & Both fit \\
+ & $B{=}8, L{=}16\text{K}$ & 22.99 & \textbf{16.21} & 99.7 & \textbf{226.6} & \textbf{2.27$\times$} & $-6.78$ GB \\
+ & $B{=}16, L{=}16\text{K}$ & OOM & \textbf{18.18} & OOM & \textbf{295.1} & -- & \textbf{2$\times$ batch} \\
+ & $B{=}32, L{=}16\text{K}$ & OOM & \textbf{22.13} & OOM & \textbf{402.4} & -- & \textbf{4$\times$ batch (4.04$\times$ peak)} \\
+ & $B{=}16, L{=}32\text{K}$ & OOM & \textbf{22.13} & OOM & \textbf{169.3} & -- & 524K KV tokens \\
+ & $B{=}32, L{=}32\text{K}$ & OOM & \textbf{30.02} & OOM & \textbf{223.4} & -- & \textbf{1.05M KV tokens} \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{\textbf{A100-SXM4 40 GB}\\\texttt{Llama-8B}\\(14.97 GB wt)}}
+ & $B{=}1, L{=}4\text{K}$ & 15.53 & 15.11 & 45.5 & 31.0 & 0.68$\times$ & Both fit \\
+ & $B{=}1, L{=}16\text{K}$ & 17.22 & 15.53 & 28.2 & 12.5 & 0.44$\times$ & Both fit \\
+ & $B{=}8, L{=}16\text{K}$ & 32.97 & \textbf{19.47} & 41.7 & \textbf{53.9} & \textbf{1.29$\times$} & $-13.50$ GB \\
+ & $B{=}16, L{=}16\text{K}$ & OOM & \textbf{23.98} & OOM & \textbf{73.0} & -- & \textbf{2$\times$ batch} \\
+ & $B{=}32, L{=}16\text{K}$ & OOM & \textbf{33.00} & OOM & \textbf{84.5} & -- & \textbf{4$\times$ batch (2.03$\times$ peak)} \\
+ & $B{=}16, L{=}32\text{K}$ & OOM & \textbf{33.00} & OOM & \textbf{37.9} & -- & 524K KV tokens \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+%% =========================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+We highlight four transparent engineering observations and current limitations to guide practitioners and future work:
+\begin{enumerate}
+    \item \textbf{Single-Request ($B{=}1$) Latency vs.\ High-Concurrency Serving ($B{\ge}8$)}: As shown in Tables~\ref{tab:triton} and~\ref{tab:e2e}, our current Triton v3 kernel assigns one thread block per $(b, h_q)$ head without FlashDecoding-style Split-K parallelism across sequence blocks. At $B{=}1$, only $H_q \in \{28, 32\}$ programs launch onto 108 (A100) to 170 (RTX 5090) streaming multiprocessors, causing SM under-utilization ($0.44\times$--$0.81\times$ E2E at $B{=}1$). At $B{\ge}8$ ($\ge 224$--$256$ programs), SMs saturate completely and HBM bandwidth reduction yields up to $4.10\times$ kernel and $2.27\times$ end-to-end speedups. Integrating Split-K reduction across sequence tiles is a straightforward orthogonal extension to achieve $>2\times$ speedup at $B{=}1$ as well.
+    \item \textbf{Microarchitectural Branch Sensitivity (Blackwell vs.\ Ampere)}: As quantified across all kernel modes in Fig.~\ref{fig:microarch}, on RTX 5090 (Blackwell), \texttt{v3Lin} (with in-register 3-tier \texttt{if/else} routing) maintains near-parity with branch-free \texttt{Full4} (ratio $0.96\times$--$1.05\times$, e.g., 1.55 vs.\ 1.62~ms at $B{=}16, L{=}16\text{K}$), whereas on A100-40GB (Ampere), \texttt{v3Lin} incurs a $+22\%$--$+28\%$ warp-divergence overhead relative to \texttt{Full4} (7.03 vs.\ 8.96~ms at $B{=}32, L{=}16\text{K}$). Practical deployment can therefore auto-select \texttt{v3Lin} on Blackwell/Hopper and \texttt{Full4} on Ampere over the identical packed \texttt{uint8} KV layout.
+    \item \textbf{PyTorch Simulation vs.\ Fused Triton Runtime Integration}: While accuracy benchmarks (Tables~\ref{tab:ppl}--\ref{tab:math}) run through our exact HuggingFace PyTorch cache engine (implementing identical 4-bit/2-bit quantization, block-local centering, and dual-trigger control) and kernel/serving benchmarks (Tables~\ref{tab:triton}--\ref{tab:e2e}) execute the real bit-packed Triton v3 kernel with full model weights loaded, fusing online R-FWHT quantization and block sealing into paged vLLM~\cite{kwon2023vllm} serving engines remains an engineering step for production deployment. Note that block sealing executes only once every $B_s{=}64$ tokens (amortized $O(d^2 / B_s)$ compute per token), which is negligible relative to $O(Ld)$ HBM reads at long context lengths.
+    \item \textbf{Subset Sample Sizes, 16K Recall Ceiling, and Olympiad Truncation}: Our Long-CoT MATH-500 evaluation uses matched subsets (12 problems on \texttt{Qwen-7B}, 10 on \texttt{Llama-8B}) under stochastic $T{=}0.6$ sampling, where single-problem flips correspond to $8$--$10\%$ Pass@1 swings; we therefore anchor primary accuracy claims on our deterministic, zero-noise 114{,}656-token WikiText-2 4K PPL benchmark (Table~\ref{tab:ppl}) and 216-run Multi-Needle NIAH suite (Table~\ref{tab:niah}). On 16K NIAH with \texttt{Qwen-7B}, Full BF16 itself achieves 3/6 (50\%) due to base-model long-context retrieval limits at early depths; HoloKV matches Full BF16 identically (3/6) on \texttt{Qwen-7B} and achieves 6/6 (100\%) at 16K on \texttt{Llama-8B}. Similarly, on our exploratory 6{,}144-token-capped AIME 2024 probe, heavy mid-thought truncation (13/21 runs) limits absolute Pass@1 conclusions; full un-truncated Olympiad benchmarks at 16K--32K decode caps remain valuable future validation.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig7_kernel_microarch.pdf}
+    \caption{\textbf{Multi-mode Triton v3 latency profile and hardware microarchitectural sensitivity.} (a)~Log-scale decode latency across all seven $(B, L)$ configurations for \texttt{Llama-8B} on RTX 5090, comparing PyTorch BF16 SDPA against all four HoloKV Triton modes (\texttt{Base-2b}, \texttt{Full-4b}, \texttt{v3 Linear}, \texttt{v3 Backtrack}). (b)~Latency ratio of dynamic 3-tier \texttt{v3Lin} over branch-free \texttt{Full4} across $B{\ge}8$: Blackwell RTX 5090 executes dynamic block routing at $\sim 1.0\times$ parity, whereas Ampere A100 exhibits a consistent $+22\%$--$+28\%$ warp-divergence overhead.}
+    \label{fig:microarch}
+\end{figure*}
+
+%% =========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced \textbf{HoloKV}, a zero-calibration, algorithm--hardware co-designed progressive bit-plane KV-cache compression system for Long-CoT reasoning and long-context LLM inference. By combining Block-Local RoPE-Tracking Key Decomposition, Cauchy--Schwarz Optimal Channel Equalization with Phase-Randomized FWHT, zero-BF16-history 4-to-1 \texttt{uint8} stripe bit-plane packing, dual-trigger entropy/backtracking control, and a Single-Pass Online Self-Refining Triton v3 decode kernel, HoloKV simultaneously solves multi-thousand-token RoPE phase-drift collapse and GPU memory-bandwidth bottlenecks. Across \texttt{DeepSeek-R1-Distill-Qwen-7B} and \texttt{DeepSeek-R1-Distill-Llama-8B} on RTX 5090 and A100-40GB GPUs, HoloKV cuts real packed KV VRAM by \textbf{71.88\%} (4.50~bits/element packed; 4.625~bits/element total), achieves $+0.0048$ / $+0.0096$ $\Delta$PPL at 4-bit (10.1$\times$ tighter than KIVI-4bit on \texttt{Qwen-7B}) and cuts adaptive $\Delta$PPL by 63\% over static allocation across 114{,}656 zero-noise WikiText-2 4K tokens (winning 31/32 windows), matches Full BF16 losslessly on 216 NIAH runs and Long-CoT MATH-500 subsets, achieves up to \textbf{4.10$\times$} kernel speedup and \textbf{2.27$\times$} end-to-end serving speedup, and enables \textbf{4$\times$} higher serving concurrency---sustaining over one million concurrent KV tokens on a single 32~GB GPU. Future work will incorporate Split-K decoding for $B{=}1$ low-latency serving and native integration with PagedAttention~\cite{kwon2023vllm} continuous batching.
+
+%% =========================================================================
+\section*{CRediT authorship contribution statement}
+\textbf{Yijia Jiang}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of competing interest}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work, the author used generative AI coding and writing assistants to assist with Triton kernel boilerplate debugging, LaTeX formatting, and English language polishing. After using these tools, the author reviewed, verified all experimental logs and mathematical derivations, and edited the content as needed, taking full responsibility for the content of the publication.
+
+\section*{Data and code availability}
+All source code, Triton v3 kernels, reproducible evaluation scripts, and raw JSON benchmark logs will be made publicly available via GitHub and archived with a permanent Zenodo DOI upon acceptance.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

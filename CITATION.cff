@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "HoloKV: Block-Local RoPE-Tracking Unitary Holographic Progressive Bit-Plane KV-Cache Compression for Long-CoT and Long-Context LLM Inference"
+message: "If you use HoloKV in your research, please cite our paper."
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Yijia
+    email: 24112214@stu.nchu.edu.cn
+    affiliation: "Nanchang Hangkong University"
+    orcid: "https://orcid.org/0009-0005-3596-1068"
+license: MIT
+keywords:
+  - large-language-models
+  - kv-cache-compression
+  - long-chain-of-thought
+  - fast-walsh-hadamard-transform
+  - progressive-bit-plane-quantization
+  - triton-gpu-kernels
+preferred-citation:
+  type: article
+  title: "HoloKV: Block-Local RoPE-Tracking Unitary Holographic Progressive Bit-Plane KV-Cache Compression for Long-CoT and Long-Context LLM Inference"
+  authors:
+    - family-names: Jiang
+      given-names: Yijia
+      orcid: "https://orcid.org/0009-0005-3596-1068"
+  journal: "Neurocomputing (Submitted)"
+  year: 2026

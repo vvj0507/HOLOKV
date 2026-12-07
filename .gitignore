@@ -1,0 +1,58 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives, raw logs, and local scratch files
+*.zip
+*.tar.gz
+*.log
+.tmp-holokv/
+ssh_run.py
+*sync_pack*
+
+# Internal planning drafts & machine-specific helper scripts (not for public release)
+AutoDL_Phase0_操作清单.md
+requirements-phase0.txt
+docs/
+configs/
+scripts/autodl_*.sh
+scripts/build_pdf_preview.py
+scripts/check_qwen_cache_api.py
+scripts/diagnose_4bit_bug.py
+scripts/run_longcot_probe.py
+scripts/run_phase0.py
+scripts/run_progressive_probe.py
+
+# Legacy/scratch result folders (only curated results/rtx5090 and results/a100_40gb are tracked)
+results/*.json
+results/a100_dual_hw/
+results/overnight_dogyun/
+results/paper_qwen7b_5090/
+
+# Paper local build artifacts, preview PDFs, and submission-only files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/_eq_cache/
+paper/preview.html
+paper/Cover_Letter.txt
+paper/HoloKV_Neurocomputing_Preview.pdf
+paper/HoloKV_Neurocomputing_Overleaf.zip

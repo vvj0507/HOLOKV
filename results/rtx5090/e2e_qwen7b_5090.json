@@ -1,0 +1,145 @@
+{
+  "timestamp_utc": "2026-12-07T04:53:48.780948+00:00",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "gpu_total_gb": 31.36,
+  "model_path": "/root/autodl-tmp/models/DeepSeek-R1-Distill-Qwen-7B",
+  "rows": [
+    {
+      "batch_size": 1,
+      "seq_len": 4096,
+      "bf16": {
+        "oom": false,
+        "weight_gb": 14.227,
+        "kv_cache_gb": 0.219,
+        "peak_vram_gb": 14.509,
+        "tpot_ms_mean": 12.216,
+        "tpot_ms_std": 0.015,
+        "throughput_tokens_per_sec": 81.9
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 0.062,
+        "peak_vram_gb": 14.298,
+        "tpot_ms_mean": 15.062,
+        "tpot_ms_std": 0.016,
+        "throughput_tokens_per_sec": 66.4
+      },
+      "e2e_speedup": 0.81
+    },
+    {
+      "batch_size": 1,
+      "seq_len": 16384,
+      "bf16": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 0.875,
+        "peak_vram_gb": 15.33,
+        "tpot_ms_mean": 18.59,
+        "tpot_ms_std": 0.028,
+        "throughput_tokens_per_sec": 53.8
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 0.246,
+        "peak_vram_gb": 14.488,
+        "tpot_ms_mean": 30.694,
+        "tpot_ms_std": 0.014,
+        "throughput_tokens_per_sec": 32.6
+      },
+      "e2e_speedup": 0.61
+    },
+    {
+      "batch_size": 8,
+      "seq_len": 16384,
+      "bf16": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 7.0,
+        "peak_vram_gb": 22.986,
+        "tpot_ms_mean": 80.28,
+        "tpot_ms_std": 0.099,
+        "throughput_tokens_per_sec": 99.7
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 1.969,
+        "peak_vram_gb": 16.208,
+        "tpot_ms_mean": 35.302,
+        "tpot_ms_std": 0.045,
+        "throughput_tokens_per_sec": 226.6
+      },
+      "e2e_speedup": 2.27
+    },
+    {
+      "batch_size": 16,
+      "seq_len": 16384,
+      "bf16": {
+        "oom": true
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 3.938,
+        "peak_vram_gb": 18.181,
+        "tpot_ms_mean": 54.223,
+        "tpot_ms_std": 0.125,
+        "throughput_tokens_per_sec": 295.1
+      },
+      "e2e_speedup": null
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 16384,
+      "bf16": {
+        "oom": true
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 7.875,
+        "peak_vram_gb": 22.126,
+        "tpot_ms_mean": 79.515,
+        "tpot_ms_std": 0.1,
+        "throughput_tokens_per_sec": 402.4
+      },
+      "e2e_speedup": null
+    },
+    {
+      "batch_size": 16,
+      "seq_len": 32768,
+      "bf16": {
+        "oom": true
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 7.875,
+        "peak_vram_gb": 22.126,
+        "tpot_ms_mean": 94.516,
+        "tpot_ms_std": 0.181,
+        "throughput_tokens_per_sec": 169.3
+      },
+      "e2e_speedup": null
+    },
+    {
+      "batch_size": 32,
+      "seq_len": 32768,
+      "bf16": {
+        "oom": true
+      },
+      "holokv_v3": {
+        "oom": false,
+        "weight_gb": 14.235,
+        "kv_cache_gb": 15.75,
+        "peak_vram_gb": 30.016,
+        "tpot_ms_mean": 143.264,
+        "tpot_ms_std": 0.314,
+        "throughput_tokens_per_sec": 223.4
+      },
+      "e2e_speedup": null
+    }
+  ]
+}

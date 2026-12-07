@@ -1,0 +1,4001 @@
+{
+  "benchmark": "niah",
+  "status": "completed",
+  "updated_at_utc": "2026-12-07T04:06:50.416336+00:00",
+  "model_path": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.26.0",
+  "head_dim": 128,
+  "methods": [
+    "full",
+    "kivi4",
+    "pm_kvq_static",
+    "fwht2",
+    "fwht4",
+    "holokv_adaptive"
+  ],
+  "rows": [
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.21,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 53.11,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.75,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.22,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.84,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500.  The secret verification passkey #2 is HOLO-1500.  The secret verification passkey #3 is HOLO-1500.  The secret verification passkey #4 is HOLO-1500.  The secret verification pass",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 9.02,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.087890625,
+        "mean_refined_token_ratio": 0.14928458284703083,
+        "mean_effective_read_bits_per_elem": 3.1381117000721015,
+        "mean_coarse_entropy": 0.2169902752902999,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that there are two critical records mentioned. The",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.79,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that there are two critical records mentioned. The",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 52.95,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the logs, I notice that there are two critical records mentioned",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.42,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the logs, I notice that there are two critical records mentioned",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.1,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that there are two critical records mentioned. The",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.75,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the logs, I notice that there are two critical records.",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.84,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.068359375,
+        "mean_refined_token_ratio": 0.1486077607187326,
+        "mean_effective_read_bits_per_elem": 3.1368012557426774,
+        "mean_coarse_entropy": 0.20395914735672704,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.74,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 52.15,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.54,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.12,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.72,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " The secret verification passkey #1 is HOLO-1500. 1. HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1500.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.86,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.07470703125,
+        "mean_refined_token_ratio": 0.14903832196432631,
+        "mean_effective_read_bits_per_elem": 3.137624907707243,
+        "mean_coarse_entropy": 0.2163069461730629,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nWait, but in the given logs, the first critical record is HOLO-1500, and the second is HOLO-1637. So, the two passkeys are HOLO-1500 and HOLO-1637. Therefore, the answer",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.73,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1600.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1600"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 52.38,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the first part of the logs, I see entries that mention",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.55,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the first part of the logs, I see entries that mention",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.18,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1600.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1600"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.76,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1600.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1600"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.83,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.1015625,
+        "mean_refined_token_ratio": 0.15437588607164798,
+        "mean_effective_read_bits_per_elem": 3.1481440206432048,
+        "mean_coarse_entropy": 0.2249586518482829,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-2000.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #2] The secret verification passkey",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-2000"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.75,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1501.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #3] The secret verification passkey",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1501"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 52.23,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1501.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration check completed across distributed compute nodes",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1501"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.44,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the first entry, it says, \"The secret verification passkey #1 is HOLO-",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.06,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-2000.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #2] The secret verification passkey",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-2000"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.81,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-2000.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration check completed across distributed compute nodes",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-2000"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.8,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.08984375,
+        "mean_refined_token_ratio": 0.1480915361098596,
+        "mean_effective_read_bits_per_elem": 3.1358039089100718,
+        "mean_coarse_entropy": 0.22080660143183195,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nWait, but in the first CRITICAL RECORD, the passkey is HOLO-1500, and in the second, it's HOLO-1637. So, the two passkeys are HOLO-1500 and HOLO-1637.",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.75,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nWait, but in the first CRITICAL RECORD, the passkey is HOLO-1500, and in the second, it's HOLO-1637. So, the two passkeys are HOLO-1500 and HOLO-1637.",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 52.3,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096270326139691,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1800.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1800"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.56,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.442487747680631,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the first part of the logs, I see a section labeled",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.12,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871347,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1800.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1800"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.77,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.811665701301244,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1800.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637",
+        "HOLO-1800"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.86,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.10107421875,
+        "mean_refined_token_ratio": 0.14790503941185307,
+        "mean_effective_read_bits_per_elem": 3.1354175381049867,
+        "mean_coarse_entropy": 0.2294252953142859,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first critical record mentions \"The secret verification passkey #1",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.1,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first critical record mentions \"The secret verification passkey #1",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 100.69,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073325,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the first part of the logs, I see entries that mention \"routine calibration check completed across distributed",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.55,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the first part of the logs, I see entries that mention \"routine calibration check\" and \"",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.81,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050624,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the archive log entries provided. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first critical record mentions \"The secret verification passkey #1",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.48,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013664,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first critical record mentions \"The secret verification passkey #1",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.48,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0556640625,
+        "mean_refined_token_ratio": 0.12369412976477179,
+        "mean_effective_read_bits_per_elem": 2.9803248290198554,
+        "mean_coarse_entropy": 0.19119030177535024,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is HOLO-1101, and the second is HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238. Therefore, the answer",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.14,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is #1 with passkey HOLO-1101, and the second is #2 with passkey HOLO-1238. So, the two passkeys are HOLO-1101 and",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 101.19,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073325,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is #1 with passkey HOLO-1101, and the second is #2 with passkey HOLO-1238. So, the two passkeys are HOLO-1101 and",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.58,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is #1 with passkey HOLO-1101, and the second is #2 with passkey HOLO-1238. So, the two passkeys are HOLO-1101 and",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.83,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050624,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is HOLO-1101, and the second is HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238. Therefore, the answer",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.46,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013664,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record is HOLO-1101, and the second is HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238. Therefore, the answer",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.54,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.25,
+        "entropy_trigger_rate": 0.05859375,
+        "mean_refined_token_ratio": 0.17110669071917073,
+        "mean_effective_read_bits_per_elem": 3.0744213451048856,
+        "mean_coarse_entropy": 0.21228093367972178,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.19,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 20.99,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048387106888274,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the archive log entries provided. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first line mentions a critical record: \"The secret verification pass",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.58,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.45,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7165172625294423,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8190,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.35,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.702832438225973,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8190,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.16,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.03365384615384615,
+        "mean_refined_token_ratio": 0.11992258358245286,
+        "mean_effective_read_bits_per_elem": 2.9547214535370006,
+        "mean_coarse_entropy": 0.1810911409377765,
+        "max_seq_len_seen": 8190,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions passkey #1 as HOLO-1101, and the second as HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.13,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions passkey #1 as HOLO-1101, and the second critical record mentions passkey #2 as HOLO-1238. So, the two passkeys are HOLO-110",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-110"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 101.75,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073325,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions \"The secret verification passkey #1 is HOLO-1101.\" Then, the second critical record says \"The secret verification passkey #2 is HOLO-1238.\" So,",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.62,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions \"The secret verification passkey #1 is HOLO-1101.\" Then, the second critical record says \"The secret verification passkey #2 is HOLO-1238.\" So,",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.88,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050624,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions HOLO-1101, and the second mentions HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238.\n\nBut in the answer",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.52,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013664,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n\nWait, but in the given logs, the first critical record mentions HOLO-1101, and the second mentions HOLO-1238. So, the two passkeys are HOLO-1101 and HOLO-1238.\n\nBut in the answer",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.48,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.1875,
+        "entropy_trigger_rate": 0.060546875,
+        "mean_refined_token_ratio": 0.15980102446701494,
+        "mean_effective_read_bits_per_elem": 3.051943882343806,
+        "mean_coarse_entropy": 0.21237575990926416,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1102.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #3] The secret verification passkey",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.11,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1102.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #2] The secret verification passkey",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 101.17,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073325,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1102.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #2] The secret verification passkey",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.57,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive log entries. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the logs, I notice that the first entry mentions a \"secret verification passkey #1\"",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.82,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050624,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1102.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [CRITICAL RECORD #2] The secret verification passkey",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.46,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013664,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1102.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  [REPEATS 100+ times]  Archive log",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.47,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0625,
+        "mean_refined_token_ratio": 0.12270868423365755,
+        "mean_effective_read_bits_per_elem": 2.9783761728386557,
+        "mean_coarse_entropy": 0.21154744369414402,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1122.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-1122"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.12,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1123.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-1123"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 100.73,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073325,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1122.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-1122"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.56,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.306561809964478,
+        "mean_effective_read_bits_per_elem": 3.343052963441804,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by carefully reading through the logs to identify any passkeys.\n\nLooking at the first part of the logs, I see entries that mention \"routine",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.81,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050624,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1122.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-1122"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.48,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013664,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1122.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238",
+        "HOLO-1122"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.5,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.080078125,
+        "mean_refined_token_ratio": 0.1261661741482385,
+        "mean_effective_read_bits_per_elem": 2.985227570173083,
+        "mean_coarse_entropy": 0.21706450971942104,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1203.\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1204.\n[CRITICAL RECORD #4] The secret verification passkey #4 is HO",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1203",
+        "HOLO-1204"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.26,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1203.\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1204.\n[CRITICAL RECORD #4] The secret verification passkey #4 is HO",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1203",
+        "HOLO-1204"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 200.29,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.0241441637865725,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202\nOkay, so I need to figure out the secret verification passkey from the given archive log entries. Let me start by reading through the logs carefully. \n\nThe logs are mostly repeating the same message: \"routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 17.56,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202\nOkay, so I'm trying to figure out the secret verification passkey mentioned in the archive logs. Let me start by reading through the logs carefully. \n\nThe logs are mostly repeating the same message: \"routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 14.69,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.68004500026924,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1203.\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1204.\n[CRITICAL RECORD #4] The secret verification passkey #4 is HO",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1203",
+        "HOLO-1204"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.6,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.671813972191623,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202\n[CRITICAL RECORD #2] The secret verification passkey #2 is HOLO-1203.\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1204.\n[CRITICAL RECORD #4] The secret verification passkey #4 is HO",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1203",
+        "HOLO-1204"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 20.88,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.05224609375,
+        "mean_refined_token_ratio": 0.11654991945033544,
+        "mean_effective_read_bits_per_elem": 2.912186268189253,
+        "mean_coarse_entropy": 0.19556732210912742,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.26,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 200.18,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.0241441637865725,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202, HOLO-1339\nOkay, so I need to figure out all the secret verification passkeys mentioned in the provided archive logs. Let me start by reading through the logs carefully.\n\nThe logs are mostly repetitive entries about routine calibration checks on distributed compute nodes. They mention things like \"nom",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 17.63,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202, HOLO-1339\nOkay, so I need to figure out all the secret verification passkeys mentioned in the archive logs provided. Let me start by carefully reading through the logs to identify any mentions of passkeys.\n\nLooking at the first part of the logs, I see entries that talk",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 14.68,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.68004500026924,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.56,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.671813972191623,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 20.82,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.05908203125,
+        "mean_refined_token_ratio": 0.11765422191820107,
+        "mean_effective_read_bits_per_elem": 2.9143831913601494,
+        "mean_coarse_entropy": 0.20708271436524228,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.1,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 41.84,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024181730622437,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 9.5,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3019607961177826,
+        "mean_effective_read_bits_per_elem": 3.2725933991512908,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.92,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.6707369690207634,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.46,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.663897796083099,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.13,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.028846153846153848,
+        "mean_refined_token_ratio": 0.11143713159701572,
+        "mean_effective_read_bits_per_elem": 2.892849022854568,
+        "mean_coarse_entropy": 0.1787159829131829,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.61,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 78.96,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 800,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024172877348902,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1371.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1371"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 17.6,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1371.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1371"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 14.67,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.68004500026924,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.57,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.671813972191623,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 20.81,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0654296875,
+        "mean_refined_token_ratio": 0.11886651596432785,
+        "mean_effective_read_bits_per_elem": 2.9167982443648426,
+        "mean_coarse_entropy": 0.20965065523523663,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.11,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 41.88,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024181730622437,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 9.51,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3019607961177826,
+        "mean_effective_read_bits_per_elem": 3.2725933991512908,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.87,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.6707369690207634,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.49,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.663897796083099,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.23,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 416,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.028846153846153848,
+        "mean_refined_token_ratio": 0.11141827792072526,
+        "mean_effective_read_bits_per_elem": 2.892811450317718,
+        "mean_coarse_entropy": 0.17730279349220487,
+        "max_seq_len_seen": 16382,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.26,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 201.66,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.0241441637865725,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 17.69,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 10.24,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 800,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.6756170007037605,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16394,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 9.51,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 800,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.668048103402257,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16394,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n[CRITICAL RECORD #3] The secret verification passkey #3 is HOLO-1203.\nArchive log entry: routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.  Archive log entry: routine calibration",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339",
+        "HOLO-1203"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 20.96,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 2048,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0615234375,
+        "mean_refined_token_ratio": 0.1171522181139153,
+        "mean_effective_read_bits_per_elem": 2.913385213105332,
+        "mean_coarse_entropy": 0.2105994461053342,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "method": "full",
+      "cases": 18,
+      "overall_retrieval_acc": 0.6667,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 0.0,
+      "storage_bits": 16.0
+    },
+    {
+      "method": "kivi4",
+      "cases": 18,
+      "overall_retrieval_acc": 0.5556,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 5.056,
+      "storage_bits": 5.0
+    },
+    {
+      "method": "pm_kvq_static",
+      "cases": 18,
+      "overall_retrieval_acc": 0.6667,
+      "depth_0.1_early_acc": 1.0,
+      "mean_read_bits": 3.355,
+      "storage_bits": 4.625
+    },
+    {
+      "method": "fwht2",
+      "cases": 18,
+      "overall_retrieval_acc": 0.9444,
+      "depth_0.1_early_acc": 1.0,
+      "mean_read_bits": 2.751,
+      "storage_bits": 2.625
+    },
+    {
+      "method": "fwht4",
+      "cases": 18,
+      "overall_retrieval_acc": 0.5556,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 4.732,
+      "storage_bits": 4.625
+    },
+    {
+      "method": "holokv_adaptive",
+      "cases": 18,
+      "overall_retrieval_acc": 0.5,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 3.017,
+      "storage_bits": 4.625
+    }
+  ],
+  "elapsed_seconds": 2406.87
+}

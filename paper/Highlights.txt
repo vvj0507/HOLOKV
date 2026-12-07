@@ -1,0 +1,5 @@
+- Block-local RoPE-tracking centering eliminates 2K+ Long-CoT repetition loops.
+- Cauchy-Schwarz equalization and R-FWHT cut 28-layer L2 error below KIVI-4bit.
+- Real uint8 bit-plane packing saves 71.88% GPU KV VRAM with zero BF16 history.
+- Single-pass Triton v3 kernel achieves up to 4.10x kernel and 2.27x E2E speedup.
+- Sustains 4x higher batch concurrency and 1.05M KV tokens on a single 32 GB GPU.

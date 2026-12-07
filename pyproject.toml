@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holokv"
+version = "0.1.0"
+description = "Block-Local RoPE-Tracking Unitary Holographic Progressive Bit-Plane KV-Cache Compression for Long-CoT and Long-Context LLM Inference"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Yijia Jiang", email = "24112214@stu.nchu.edu.cn"},
+]
+keywords = [
+    "llm",
+    "kv-cache",
+    "quantization",
+    "hadamard",
+    "triton",
+    "long-cot",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4",
+    "triton>=3.0",
+    "transformers>=4.46",
+    "accelerate>=0.34",
+    "datasets>=2.20",
+]
+plot = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["holokv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

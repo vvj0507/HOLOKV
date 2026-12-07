@@ -1,0 +1,3945 @@
+{
+  "benchmark": "niah",
+  "status": "completed",
+  "updated_at_utc": "2026-12-07T04:23:31.960250+00:00",
+  "model_path": "/root/autodl-tmp/models/DeepSeek-R1-Distill-Qwen-7B",
+  "gpu_name": "NVIDIA GeForce RTX 5090",
+  "torch_version": "2.8.0+cu128",
+  "transformers_version": "5.26.0",
+  "head_dim": 128,
+  "methods": [
+    "full",
+    "kivi4",
+    "pm_kvq_static",
+    "fwht2",
+    "fwht4",
+    "holokv_adaptive"
+  ],
+  "rows": [
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.88,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.49,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.09682165480371,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, [CRITICAL RECORD #1] The secret verification passkey #1 is HOLO-1500.\n</think>\n\nHOLO-1500, [CRITICAL RECORD #1] The secret verification passkey #1 is HOLO-1500.",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.97,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3039744636043906,
+        "mean_effective_read_bits_per_elem": 3.4424877476806333,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, [CRITICAL RECORD #1] The secret verification passkey #1 is HOLO-1500.\n</think>\n\nHOLO-1500, [CRITICAL RECORD #1] The secret verification passkey #1 is HOLO-1500.",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.73,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8444860443871316,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4145,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.2,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.786291980003799,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N1",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.53,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.8508403361344538,
+        "mean_refined_token_ratio": 0.2843804342844406,
+        "mean_effective_read_bits_per_elem": 3.3753561272970996,
+        "mean_coarse_entropy": 0.4329751219694354,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.79,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 11.98,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096633025372788,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.88,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30158731341362,
+        "mean_effective_read_bits_per_elem": 3.433802360151888,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.76,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8403389083281385,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.65,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.80813869773702,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.1_N2",
+      "context_length": 4096,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.14,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.8679653679653679,
+        "mean_refined_token_ratio": 0.28589467617211406,
+        "mean_effective_read_bits_per_elem": 3.4029493765719967,
+        "mean_coarse_entropy": 0.435323879687172,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.56,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.32,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.09682165480371,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.29,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30158731341362,
+        "mean_effective_read_bits_per_elem": 3.40927291277906,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.25,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.814651009455032,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.2,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.786291980003799,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N1",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.48,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.865546218487395,
+        "mean_refined_token_ratio": 0.2824379902552156,
+        "mean_effective_read_bits_per_elem": 3.3715295342704943,
+        "mean_coarse_entropy": 0.4210297731729616,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.8,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.0,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096633025372788,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.89,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30158731341362,
+        "mean_effective_read_bits_per_elem": 3.433802360151888,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.76,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8403389083281385,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.65,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.80813869773702,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.5_N2",
+      "context_length": 4096,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.14,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.8874458874458875,
+        "mean_refined_token_ratio": 0.2851731748485462,
+        "mean_effective_read_bits_per_elem": 3.4015257838900923,
+        "mean_coarse_entropy": 0.4249825320525087,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.56,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.31,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.09682165480371,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.29,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30158731341362,
+        "mean_effective_read_bits_per_elem": 3.40927291277906,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.24,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.814651009455032,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.21,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.786291980003799,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N1",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1500"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500\n</think>\n\nHOLO-1500",
+      "expected_answer": "HOLO-1500",
+      "predicted_codes": [
+        "HOLO-1500"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.47,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.8634453781512605,
+        "mean_refined_token_ratio": 0.2798869689034314,
+        "mean_effective_read_bits_per_elem": 3.3665025849276087,
+        "mean_coarse_entropy": 0.4305875026190481,
+        "max_seq_len_seen": 4098,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.8,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 12.23,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.096633025372788,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.89,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30158731341362,
+        "mean_effective_read_bits_per_elem": 3.433802360151888,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.76,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.8403389083281385,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.67,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.80813869773702,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L4096_D0.9_N2",
+      "context_length": 4096,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1500, HOLO-1637\n</think>\n\nHOLO-1500, HOLO-1637",
+      "expected_answer": "HOLO-1500 HOLO-1637",
+      "predicted_codes": [
+        "HOLO-1500",
+        "HOLO-1637"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.19,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.8971861471861472,
+        "mean_refined_token_ratio": 0.29189000296450796,
+        "mean_effective_read_bits_per_elem": 3.41473682618092,
+        "mean_coarse_entropy": 0.43221760260594355,
+        "max_seq_len_seen": 4114,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.96,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HO-1101, HO-1102, HO-1103, HO-1104, HO-1105, HO-1106, HO-1107, HO-1108, HO-1109, HO",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 45.04,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073324,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.29,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.3295825671121335,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.19,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7197606968630215,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.16,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.7055908730330405,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N1",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.51,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9936974789915967,
+        "mean_refined_token_ratio": 0.3095844644865319,
+        "mean_effective_read_bits_per_elem": 3.3345448997901412,
+        "mean_coarse_entropy": 0.5062719656138861,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.22,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 23.33,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048328110172232,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.88,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.341940441822584,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.72,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7327133508937393,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.64,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.716606681601209,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.1_N2",
+      "context_length": 8192,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.21,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9880952380952381,
+        "mean_refined_token_ratio": 0.3083265168326242,
+        "mean_effective_read_bits_per_elem": 3.344406416662219,
+        "mean_coarse_entropy": 0.49576089544084684,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1102, HOLO-1103, HOLO-1104, HOLO-1105, HOLO-1106, HOLO-1107, HOLO-1108,",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102",
+        "HOLO-1103",
+        "HOLO-1104",
+        "HOLO-1105",
+        "HOLO-1106",
+        "HOLO-1107",
+        "HOLO-1108"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.75,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1102, HOLO-1103, HOLO-1104, HOLO-1105, HOLO-1106, HOLO-1107, HOLO-1108,",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102",
+        "HOLO-1103",
+        "HOLO-1104",
+        "HOLO-1105",
+        "HOLO-1106",
+        "HOLO-1107",
+        "HOLO-1108"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 45.34,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048237043073324,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.09,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1036,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.345024892732987,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8214,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, routine calibration check completed across distributed compute nodes with nominal thermal margins and stable power delivery across all racks.\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.84,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1036,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.735946255131193,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8214,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1102, HOLO-1103, HOLO-1104, HOLO-1105, HOLO-1106, HOLO-1107, HOLO-1108,",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102",
+        "HOLO-1103",
+        "HOLO-1104",
+        "HOLO-1105",
+        "HOLO-1106",
+        "HOLO-1107",
+        "HOLO-1108"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.53,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.718529180013627,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N1",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1102, HOLO-1103, HOLO-1104, HOLO-1105, HOLO-1106, HOLO-1107, HOLO-1108,",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1102",
+        "HOLO-1103",
+        "HOLO-1104",
+        "HOLO-1105",
+        "HOLO-1106",
+        "HOLO-1107",
+        "HOLO-1108"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": false,
+      "ordered_match": true,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.69,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9966517857142857,
+        "mean_refined_token_ratio": 0.308719751699495,
+        "mean_effective_read_bits_per_elem": 3.3473317002043754,
+        "mean_coarse_entropy": 0.5153501703503675,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.23,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 23.41,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048328110172232,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.94,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.341940441822584,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238, HOLO-1238, HOLO-1238, HOLO-1238, HOLO-1238, HOLO-1238, HOLO-1238,",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.66,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7349738710050757,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8241,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.6,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.716606681601209,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.5_N2",
+      "context_length": 8192,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.22,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9794372294372294,
+        "mean_refined_token_ratio": 0.30641979500812627,
+        "mean_effective_read_bits_per_elem": 3.3406250394249715,
+        "mean_coarse_entropy": 0.49547670442949643,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 0.95,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HO-1101\n</think>\n\nHO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 11.01,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 420,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048381198575176,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.29,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.3295825671121335,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HO-1101\n</think>\n\nHO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.13,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 420,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.718139243671799,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8192,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.14,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.7055908730330405,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N1",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1101"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101\n</think>\n\nHOLO-1101",
+      "expected_answer": "HOLO-1101",
+      "predicted_codes": [
+        "HOLO-1101"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.5,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9894957983193278,
+        "mean_refined_token_ratio": 0.3075787414710562,
+        "mean_effective_read_bits_per_elem": 3.330561928914909,
+        "mean_coarse_entropy": 0.48899550416639875,
+        "max_seq_len_seen": 8194,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.29,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 23.33,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.048328110172232,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.91,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30708661675453186,
+        "mean_effective_read_bits_per_elem": 3.341940441822584,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.7,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.7327133508937393,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.61,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.716606681601209,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L8192_D0.9_N2",
+      "context_length": 8192,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1101, HOLO-1238\n</think>\n\nHOLO-1101, HOLO-1238",
+      "expected_answer": "HOLO-1101 HOLO-1238",
+      "predicted_codes": [
+        "HOLO-1101",
+        "HOLO-1238"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 3.23,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9826839826839827,
+        "mean_refined_token_ratio": 0.3060810594170382,
+        "mean_effective_read_bits_per_elem": 3.339951938663139,
+        "mean_coarse_entropy": 0.48420380384891065,
+        "max_seq_len_seen": 8210,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.84,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 88.04,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024144163786528,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.96,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " 1202, 120, 120, 12 12, 12 12, 12 12, 12 12, 12 12, 12 12, 12 12",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.28,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.680045000269262,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.96,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.67181397219163,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N1",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.11,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 1.0,
+        "mean_refined_token_ratio": 0.3027411737379485,
+        "mean_effective_read_bits_per_elem": 3.2830346079827635,
+        "mean_coarse_entropy": 0.529823770929527,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.84,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 87.89,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024144163786528,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " 1234567890, 1234567891, 1234567892, 1234567893, 1234567894, 123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 7.01,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.27,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.680045000269262,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.95,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.67181397219163,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.1_N2",
+      "context_length": 16384,
+      "depth": 0.1,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " 123456789012345678901234567890123456789012345678901234567890123",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.18,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 1.0,
+        "mean_refined_token_ratio": 0.30278603985373465,
+        "mean_effective_read_bits_per_elem": 3.2831238787400734,
+        "mean_coarse_entropy": 0.5278594183868596,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.86,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 89.19,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024144163786528,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.97,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " 12096, 120, 12020, 12021, 12022, 12023, 12024, 12025, 12026, 12",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.31,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.680045000269262,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.95,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.67181397219163,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N1",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " 1202, 1203, 1204, 1205, 1206, 1207, 1208, 1209, 1210, 1211, 121",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 8.12,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 1.0,
+        "mean_refined_token_ratio": 0.30328305142133366,
+        "mean_effective_read_bits_per_elem": 3.2841134818722018,
+        "mean_coarse_entropy": 0.5548502219940669,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.17,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 46.88,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024166979965824,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202, HOLO-1339, HOLO-1339, HOLO-1339, HOLO-1339, HOLO-1339, HOLO-1339, HOLO-1339,",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.97,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.30170277040451765,
+        "mean_effective_read_bits_per_elem": 3.280966428427068,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202, HOLO-1302, HOLO-1402, HOLO-1502, HOLO-1602, HOLO-1702, HOLO-1802, HOLO-1902,",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1302",
+        "HOLO-1402",
+        "HOLO-1502",
+        "HOLO-1602",
+        "HOLO-1702",
+        "HOLO-1802",
+        "HOLO-1902"
+      ],
+      "all_codes_found": false,
+      "retrieval_match": false,
+      "ordered_match": false,
+      "code_sequence_match": false,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 6.32,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 1792,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.680045000269262,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16433,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.83,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.670812725104641,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.5_N2",
+      "context_length": 16384,
+      "depth": 0.5,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.93,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9935064935064936,
+        "mean_refined_token_ratio": 0.30262288265736587,
+        "mean_effective_read_bits_per_elem": 3.2816773743214904,
+        "mean_coarse_entropy": 0.5367141062821145,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 1.82,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 24.49,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024178778570713,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.52,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3019607961177826,
+        "mean_effective_read_bits_per_elem": 3.27414713256001,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16386,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.37,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.6723641757200136,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16386,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.26,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.665281682154409,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16386,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N1",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 1,
+      "expected_codes": [
+        "HOLO-1202"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202\n</think>\n\nHOLO-1202",
+      "expected_answer": "HOLO-1202",
+      "predicted_codes": [
+        "HOLO-1202"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.79,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 476,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9978991596638656,
+        "mean_refined_token_ratio": 0.303159515021228,
+        "mean_effective_read_bits_per_elem": 3.2765364570529476,
+        "mean_coarse_entropy": 0.5251610827546159,
+        "max_seq_len_seen": 16386,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "full",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 2.16,
+      "controller_summary": {
+        "mode": "full",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 0,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 0.0,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 16.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "kivi4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 46.83,
+      "controller_summary": {
+        "mode": "kivi4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 5.024166979965824,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 0,
+        "storage_bits_per_elem_incl_meta": 5.0
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "pm_kvq_static",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.34,
+      "controller_summary": {
+        "mode": "pm_kvq_static",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.3019607961177826,
+        "mean_effective_read_bits_per_elem": 3.2803570124012835,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht2",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.98,
+      "controller_summary": {
+        "mode": "fwht2",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 0.0,
+        "mean_effective_read_bits_per_elem": 2.678867709738457,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 2.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "fwht4",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 4.84,
+      "controller_summary": {
+        "mode": "fwht4",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.0,
+        "mean_refined_token_ratio": 1.0,
+        "mean_effective_read_bits_per_elem": 4.670812725104641,
+        "mean_coarse_entropy": 0.0,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    },
+    {
+      "case_id": "L16384_D0.9_N2",
+      "context_length": 16384,
+      "depth": 0.9,
+      "needle_count": 2,
+      "expected_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "method": "holokv_adaptive",
+      "decoded_answer": " HOLO-1202, HOLO-1339\n</think>\n\nHOLO-1202, HOLO-1339",
+      "expected_answer": "HOLO-1202 HOLO-1339",
+      "predicted_codes": [
+        "HOLO-1202",
+        "HOLO-1339"
+      ],
+      "all_codes_found": true,
+      "retrieval_match": true,
+      "ordered_match": true,
+      "code_sequence_match": true,
+      "strict_format_match": false,
+      "exact_match": false,
+      "elapsed_sec": 5.93,
+      "controller_summary": {
+        "mode": "holokv_adaptive",
+        "group_size": 32,
+        "block_size": 64,
+        "decode_layer_calls": 924,
+        "backtracking_trigger_rate": 0.0,
+        "entropy_trigger_rate": 0.9956709956709957,
+        "mean_refined_token_ratio": 0.3027618776732709,
+        "mean_effective_read_bits_per_elem": 3.281953658503474,
+        "mean_coarse_entropy": 0.5106608459637278,
+        "max_seq_len_seen": 16402,
+        "storage_bits_per_elem_incl_meta": 4.625
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "method": "full",
+      "cases": 18,
+      "overall_retrieval_acc": 0.7778,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 0.0,
+      "storage_bits": 16.0
+    },
+    {
+      "method": "kivi4",
+      "cases": 18,
+      "overall_retrieval_acc": 0.6667,
+      "depth_0.1_early_acc": 0.5,
+      "mean_read_bits": 5.056,
+      "storage_bits": 5.0
+    },
+    {
+      "method": "pm_kvq_static",
+      "cases": 18,
+      "overall_retrieval_acc": 0.8333,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 3.348,
+      "storage_bits": 4.625
+    },
+    {
+      "method": "fwht2",
+      "cases": 18,
+      "overall_retrieval_acc": 0.7222,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 2.747,
+      "storage_bits": 2.625
+    },
+    {
+      "method": "fwht4",
+      "cases": 18,
+      "overall_retrieval_acc": 0.7778,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 4.727,
+      "storage_bits": 4.625
+    },
+    {
+      "method": "holokv_adaptive",
+      "cases": 18,
+      "overall_retrieval_acc": 0.7778,
+      "depth_0.1_early_acc": 0.6667,
+      "mean_read_bits": 3.337,
+      "storage_bits": 4.625
+    }
+  ],
+  "elapsed_seconds": 4.4
+}
