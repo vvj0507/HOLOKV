@@ -562,16 +562,23 @@ def enable_holokv(
     )
 
     layers = None
-    if hasattr(model, "model") and hasattr(model.model, "layers"):
+    if hasattr(model, "model") and hasattr(model.model, "language_model") and hasattr(model.model.language_model, "layers"):
+        layers = model.model.language_model.layers
+    elif hasattr(model, "model") and hasattr(model.model, "layers"):
         layers = model.model.layers
     elif hasattr(model, "transformer") and hasattr(model.transformer, "encoder"):
         layers = model.transformer.encoder.layers
     if layers is None:
         raise ValueError("Unsupported model architecture: cannot locate transformer layers.")
 
+    patched_count = 0
     for idx, layer in enumerate(layers):
+        if not hasattr(layer, "self_attn") or layer.self_attn is None:
+            # Hybrid architectures (e.g., Qwen3.5 Gated DeltaNet linear_attn layers): leave intact!
+            continue
         attn = layer.self_attn
         orig_forward = attn.forward
+        patched_count += 1
 
         def _make_forward(layer_idx: int, fallback_fwd):
             def _holokv_forward(
