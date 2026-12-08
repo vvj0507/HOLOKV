@@ -49,6 +49,9 @@ dev = [
     "pytest>=8.0",
 ]
 
+[project.scripts]
+holokv-serve = "holokv.server:main"
+
 [tool.setuptools.packages.find]
 include = ["holokv*"]
 

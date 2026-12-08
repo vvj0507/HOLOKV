@@ -1,0 +1,18 @@
+{
+  "name": "holokv-lmstudio-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LM Studio Generator Plugin bridging LM Studio UI to the local HoloKV 4.5-bit progressive bit-plane KV-cache inference server.",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "lms dev"
+  },
+  "dependencies": {
+    "@lmstudio/sdk": "^2.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

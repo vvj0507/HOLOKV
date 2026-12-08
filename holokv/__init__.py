@@ -4,6 +4,9 @@ __version__ = "0.1.0"
 
 __all__ = [
     "__version__",
+    "enable_holokv",
+    "HoloKVPackedController",
+    "PackedLayerKVBuffer",
     "HoloKVReasoningController",
     "SealedBlockBitPlaneBuffer",
     "attach_holokv_controller",
@@ -20,6 +23,14 @@ __all__ = [
 
 def __getattr__(name: str):
     """Lazy attribute loader so CPU-only environments can import holokv without torch/triton."""
+    if name in {
+        "enable_holokv",
+        "HoloKVPackedController",
+        "PackedLayerKVBuffer",
+    }:
+        from holokv import packed_kv_cache as _pkc
+
+        return getattr(_pkc, name)
     if name in {
         "HoloKVReasoningController",
         "SealedBlockBitPlaneBuffer",
