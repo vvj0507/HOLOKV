@@ -49,6 +49,11 @@ dev = [
     "pytest>=8.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/vvj0507/HoloKV"
+Repository = "https://github.com/vvj0507/HoloKV"
+Issues = "https://github.com/vvj0507/HoloKV/issues"
+
 [project.scripts]
 holokv-serve = "holokv.server:main"
 

@@ -127,7 +127,7 @@ HoloKV/
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/HoloKV.git
+git clone https://github.com/vvj0507/HoloKV.git
 cd HoloKV
 
 # Editable install (CPU-only tests & plotting)

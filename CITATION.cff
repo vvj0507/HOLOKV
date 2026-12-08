@@ -9,6 +9,7 @@ authors:
     affiliation: "Nanchang Hangkong University"
     orcid: "https://orcid.org/0009-0005-3596-1068"
 license: MIT
+repository-code: "https://github.com/vvj0507/HoloKV"
 keywords:
   - large-language-models
   - kv-cache-compression
