@@ -120,6 +120,7 @@ class TorchHoloKVEngine(_BaseEngine):
         rho_min: float = 0.10,
         rho_max: float = 0.30,
     ) -> None:
+        import os
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -131,12 +132,25 @@ class TorchHoloKVEngine(_BaseEngine):
         self._lock = threading.Lock()
 
         torch_dtype = torch.bfloat16 if dtype == "bfloat16" else torch.float16
+
+        # Support passing a local .gguf file directly!
+        gguf_kwargs: dict[str, Any] = {}
+        load_source = model_id
+        if model_id.lower().endswith(".gguf") and os.path.isfile(model_id):
+            load_source = os.path.dirname(os.path.abspath(model_id))
+            gguf_file = os.path.basename(model_id)
+            gguf_kwargs["gguf_file"] = gguf_file
+            print(f"[HoloKV] Detected local GGUF file: {gguf_file} (in {load_source})", flush=True)
+
         print(f"[HoloKV] Loading tokenizer: {model_id}", flush=True)
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            load_source, trust_remote_code=True, **gguf_kwargs
+        )
 
         load_kwargs: dict[str, Any] = {
             "device_map": "auto",
             "trust_remote_code": True,
+            **gguf_kwargs,
         }
         if load_in_4bit:
             try:
@@ -158,7 +172,7 @@ class TorchHoloKVEngine(_BaseEngine):
         else:
             load_kwargs["torch_dtype"] = torch_dtype
 
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
+        self.model = AutoModelForCausalLM.from_pretrained(load_source, **load_kwargs)
         self.model.eval()
         self.controller = enable_holokv(
             self.model,
